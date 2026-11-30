@@ -1,6 +1,6 @@
 ---
 title: 'Phone-Free Schools: MTSS and Student Success'
-description: "Discover how Yondr's phone-free schools program aligns with MTSS Tier 1 strategies to boost focus, reduce disruptions, and create optimal learning environments for all students."
+description: "How Yondr's phone-free schools program works as a Tier 1 MTSS strategy to boost focus, reduce disruptions and support learning for all students."
 date: 2025-10-06
 category: Schools
 image: ../../assets/blog/mtss-student-success.jpg

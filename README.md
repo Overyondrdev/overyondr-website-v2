@@ -107,8 +107,8 @@ then `npm run build && npm run preview`. Without `.dev.vars` you get the redirec
 
 Lighthouse reports are written to `.lighthouseci/` (git-ignored) and kept as the `lighthouse-reports` artifact of the
 CI job; they are never uploaded to a public server. Locally the checks use the preinstalled Chromium/Chrome; in CI the
-`quality` job installs Chromium with `npx playwright install --with-deps chromium`. The `quality` job is non-blocking
-(`continue-on-error: true`) for now; make it blocking before launch. Dev dependencies: `playwright`,
+`quality` job installs Chromium with `npx playwright install --with-deps chromium`. The `quality` job is blocking
+(owner decision, 30 Nov 2026): a pull request that breaks a check fails. Dev dependencies: `playwright`,
 `@axe-core/playwright`, `@lhci/cli`. `legacy-urls.txt` is a snapshot of the old site's URLs (from V1's
 `src/v1/pages`); refresh it if the live site gains pages before cutover.
 
