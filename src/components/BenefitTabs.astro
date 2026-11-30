@@ -125,7 +125,8 @@ const { id, title, text, items, surface = 'surface-cream' } = Astro.props;
     font-size: var(--step-2);
     letter-spacing: -0.015em;
     line-height: 1.15;
-    opacity: 0.45;
+    /* Dimmed, but still above WCAG AA contrast on the cream and forest surfaces. */
+    opacity: 0.68;
     transition:
       opacity 0.3s,
       background 0.3s,
