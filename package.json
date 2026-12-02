@@ -42,5 +42,11 @@
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
     "wrangler": "^4.166.0"
+  },
+  "overrides": {
+    "ws": "8.23.1",
+    "linkinator": {
+      "glob": "^14.0.6"
+    }
   }
 }
