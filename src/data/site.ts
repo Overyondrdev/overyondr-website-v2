@@ -1,9 +1,9 @@
 // Site-wide settings, navigation and contact details.
 export const site = {
   name: 'Yondr',
-  tagline: 'Creating Phone-Free Spaces Worldwide',
+  tagline: 'Phone-free spaces that actually work',
   description:
-    'Yondr creates phone-free spaces for schools, live events and workplaces with lockable phone pouches that help people focus, connect and be present.',
+    'Yondr helps organizations create phone-free spaces that actually work. Trusted by thousands of schools and the biggest names in entertainment.',
   url: 'https://www.overyondr.com',
   email: 'team@overyondr.com',
   pressEmail: 'press@overyondr.com',
@@ -22,17 +22,17 @@ export const spacesNav: NavLink[] = [
   {
     label: 'Education',
     href: '/spaces/education',
-    description: 'Focused classrooms and connected school days',
+    description: 'Classrooms where kids are free to just be kids',
   },
   {
     label: 'Live Events',
     href: '/spaces/live-events',
-    description: 'Concerts, comedy and shows without the screens',
+    description: 'Shows people remember because they were there',
   },
   {
     label: 'Commercial',
     href: '/spaces/commercial',
-    description: 'Confidential, focused workplaces and courts',
+    description: 'Workplaces, courts and moments that deserve attention',
   },
 ];
 

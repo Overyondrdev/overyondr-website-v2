@@ -1,6 +1,6 @@
 ---
 title: 'Yondr Around the World'
-description: 'Yondr is the established industry leader in helping educators, artists, families, organizations, and businesses all around the world create phone-free spaces.'
+description: 'Yondr helps schools, artists, venues and organizations around the world create phone-free spaces that actually work, with local teams to support you.'
 hero: international.jpg
 heroAlt: 'A grey Yondr pouch holding a phone, surrounded by a paper plane, pens, a paintbrush and a highlighter'
 cta:
@@ -8,7 +8,7 @@ cta:
   href: '/get-started'
 ---
 
-Yondr is the established global industry leader in helping educators, artists, families, organizations, and businesses all around the world create phone-free spaces of their own. We work with international partners across 48 countries to create transformative phone-free spaces.
+Yondr helps educators, artists, families, organizations and businesses around the world create phone-free spaces of their own, and we run them with you. We work with international partners across 48 countries to create transformative phone-free spaces.
 
 We have Yondr team members around the globe ready to help with any and all requests.
 
