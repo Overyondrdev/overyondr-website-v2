@@ -81,7 +81,7 @@ const { lead, rest, text, image, alt, cta } = Astro.props;
     align-content: center;
     justify-items: start;
     gap: 1.5rem;
-    padding: clamp(3rem, 6vw, 5rem) var(--gutter);
+    padding: clamp(3rem, 6vw, 5rem) var(--gutter-end) clamp(3rem, 6vw, 5rem) var(--gutter);
   }
   .sf-copy p {
     max-width: 44ch;

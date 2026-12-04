@@ -198,7 +198,7 @@ import { milestones } from '../data/timeline';
   }
   .tl-track {
     list-style: none;
-    padding: 0 var(--gutter);
+    padding: 0 var(--gutter-end) 0 var(--gutter);
     display: grid;
     gap: 3rem;
   }
@@ -276,7 +276,8 @@ import { milestones } from '../data/timeline';
       align-items: center;
       gap: clamp(2rem, 4vw, 4rem);
       width: max-content;
-      padding-inline: max(var(--gutter), (100vw - var(--max)) / 2);
+      padding-inline: max(var(--gutter), (100vw - var(--max)) / 2)
+        max(var(--gutter-end), (100vw - var(--max)) / 2);
       will-change: transform;
     }
     .tl:not(.is-pinned) .tl-sticky {
@@ -295,7 +296,7 @@ import { milestones } from '../data/timeline';
       display: block;
       position: absolute;
       left: max(var(--gutter), (100vw - var(--max)) / 2);
-      right: max(var(--gutter), (100vw - var(--max)) / 2);
+      right: max(var(--gutter-end), (100vw - var(--max)) / 2);
       bottom: 3rem;
       height: 2px;
       background: rgb(241 243 234 / 0.15);
@@ -344,7 +345,7 @@ import { milestones } from '../data/timeline';
   }
   .future-copy {
     align-self: center;
-    padding: var(--section) var(--gutter);
+    padding: var(--section) var(--gutter-end) var(--section) var(--gutter);
     max-width: 38rem;
   }
   .intention {

@@ -179,7 +179,12 @@ const quotes = getSpace('education')
     font-size: var(--step-2);
     letter-spacing: -0.01em;
   }
+  .hh-inner {
+    container-type: inline-size;
+  }
+  /* "Phone-Free" is one word: on narrow phones it shrinks to fit its column instead of running off it. */
   .hh-title {
+    font-size: min(var(--step-hero), 18.5cqi);
     color: var(--lime);
     margin-block: 0.05em 0.25em;
     margin-left: -0.04em;
@@ -309,7 +314,7 @@ const quotes = getSpace('education')
     }
   }
   .intro-copy {
-    padding-inline: var(--gutter);
+    padding-inline: var(--gutter) var(--gutter-end);
     max-width: 38rem;
   }
   .intro-copy em {
@@ -339,14 +344,15 @@ const quotes = getSpace('education')
   .spaces-content {
     display: grid;
     gap: 2.5rem;
-    padding: var(--section) var(--gutter);
+    padding: var(--section) var(--gutter-end) var(--section) var(--gutter);
     min-width: 0;
   }
   @media (min-width: 1200px) {
     .spaces-content {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
       align-items: end;
-      padding-right: 0;
+      /* The carousel runs to the right edge (clear of the feedback tab on the dev preview). */
+      padding-right: var(--tab-clear);
     }
   }
   .spaces-copy {
