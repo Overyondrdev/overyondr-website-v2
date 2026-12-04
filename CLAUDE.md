@@ -59,6 +59,8 @@ so the Worker here is the only thing keeping V2 private:
 1. Branch from `main` (`design/<short-name>`, `content/<page>` or `fix/<thing>`).
 2. Make the change, then run `npm ci` (first time), `npm run build` and `npm run check:links`. Both must pass.
    To see it as deployed (sign-in, redirects, widget): `npm run build`, then `npm run preview` (`wrangler dev`).
+   Before a design change, also `npm run check:layout` (after the build; README "Layout check"): no text over photos in
+   cards, no clipped text, no sideways scroll, nothing under the feedback tab, at 375–1440 px.
 3. Run `npm run format` before committing (CI runs `prettier --check`).
 4. Push the branch and open a PR into `main` using `.github/pull_request_template.md`. Wait for the **build** check.
 5. **When the PR is ready, merge it yourself (squash)** — don't wait for the owner (owner's standing instruction,
@@ -85,6 +87,9 @@ identical in `autofix.yml` and `autofix-guard.yml`.
 - Images go in `src/assets/images` and are rendered with `<Img>`. Never load from `images.squarespace-cdn.com`
   or `static1.squarespace.com` (the build fails).
 - Scoped component styles don't reach child components; use `:global()` for markup rendered by `<Img>` etc.
+- Previews and text never overlap (handbook 13): a card's photo has its own area and the text sits below or beside
+  it. Content keeps the feedback tab's strip clear with `--gutter-end` / `--tab-clear`, not hard-coded padding.
+  `scripts/layout.mjs` is a byte-identical copy of V1's canonical helper: never edit it here.
 - Keep it accessible: semantic headings, visible focus, keyboard-operable menus/tabs/carousels,
   `prefers-reduced-motion` respected, works at 375px with no horizontal scroll.
 - Never invent quotes, statistics or legal facts. Attribute quotes to a real source.

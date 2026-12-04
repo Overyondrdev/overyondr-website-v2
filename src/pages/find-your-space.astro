@@ -64,19 +64,23 @@ import { useCases } from '../data/useCases';
           <div class="panel-body">
             <p class="panel-tag">{s.name}</p>
             <h3 class="h3">{s.card.title}</h3>
-            <p class="panel-text">{s.card.text}</p>
-            <ul class="panel-uses">
-              {useCases
-                .filter((u) => u.parent === s.slug)
-                .map((u) => (
-                  <li>
-                    <a href={`/spaces/${s.slug}/${u.slug}`}>{u.name}</a>
-                  </li>
-                ))}
-            </ul>
-            <a href={`/spaces/${s.slug}`} class="btn card-link">
-              {s.card.cta} <Icon name="arrow-right" class="btn-icon" />
-            </a>
+            <div class="panel-more">
+              <div class="panel-more-inner">
+                <p class="panel-text">{s.card.text}</p>
+                <ul class="panel-uses">
+                  {useCases
+                    .filter((u) => u.parent === s.slug)
+                    .map((u) => (
+                      <li>
+                        <a href={`/spaces/${s.slug}/${u.slug}`}>{u.name}</a>
+                      </li>
+                    ))}
+                </ul>
+                <a href={`/spaces/${s.slug}`} class="btn card-link">
+                  {s.card.cta} <Icon name="arrow-right" class="btn-icon" />
+                </a>
+              </div>
+            </div>
           </div>
         </li>
       ))}
@@ -158,29 +162,33 @@ import { useCases } from '../data/useCases';
     gap: 1rem 3rem;
     margin-bottom: clamp(2rem, 4vw, 3rem);
   }
+  /* Each panel: the photo in its own area, the text below it (beside it on tablets), never on top
+     (handbook 13). On wide screens the panels sit in a row; the open one is wider and shows its text,
+     the others show their name and title only. */
   .panels {
-    display: flex;
-    flex-direction: column;
+    display: grid;
     gap: 1rem;
     list-style: none;
     padding: 0;
   }
   .panel {
     position: relative;
-    isolation: isolate;
     display: flex;
-    align-items: flex-end;
-    min-height: 26rem;
+    flex-direction: column;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    color: var(--white);
+    background: var(--forest-800);
+    color: var(--cream);
   }
   .panel-img {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+  .panel-img :global(picture) {
     position: absolute;
     inset: 0;
-    z-index: -1;
   }
-  .panel-img :global(picture),
   .panel-img :global(img) {
     width: 100%;
     height: 100%;
@@ -190,18 +198,17 @@ import { useCases } from '../data/useCases';
   .panel:hover .panel-img :global(img) {
     transform: scale(1.06);
   }
-  .panel-img::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(0deg, rgb(10 12 8 / 0.92), rgb(10 12 8 / 0.15) 70%);
-  }
   .panel-body {
     display: grid;
     gap: 0.75rem;
+    align-content: start;
     justify-items: start;
-    padding: clamp(1.5rem, 3vw, 2.5rem);
-    min-width: min(26rem, 80vw);
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+  .panel-more-inner {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
   }
   .panel-tag {
     font-size: 0.85rem;
@@ -231,7 +238,6 @@ import { useCases } from '../data/useCases';
     padding: 0.3rem 0.75rem;
     border-radius: 999px;
     background: rgb(255 255 255 / 0.12);
-    backdrop-filter: blur(6px);
     font-size: 0.85rem;
     font-weight: 600;
     text-decoration: none;
@@ -251,47 +257,72 @@ import { useCases } from '../data/useCases';
     position: absolute;
     inset: 0;
   }
-  @media (min-width: 900px) {
+  @media (min-width: 640px) and (max-width: 1099px) {
+    .panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    }
+    .panel-img {
+      aspect-ratio: auto;
+      min-height: 18rem;
+    }
+  }
+  @media (min-width: 1100px) {
     .panels {
-      flex-direction: row;
-      height: 36rem;
+      display: flex;
+      height: 38rem;
     }
     .panel {
       flex: 1;
-      min-height: 0;
+      min-width: 0;
       transition: flex 0.8s var(--ease-out);
     }
     .panel:hover,
-    .panel:focus-within {
-      flex: 2.2;
-    }
-    .panel-text,
-    .panel-uses,
-    .panel .btn {
-      opacity: 0;
-      transform: translateY(12px);
-      transition:
-        opacity 0.4s,
-        transform 0.6s var(--ease-out);
-    }
-    .panel:hover .panel-text,
-    .panel:hover .panel-uses,
-    .panel:hover .btn,
-    .panel:focus-within .panel-text,
-    .panel:focus-within .panel-uses,
-    .panel:focus-within .btn {
-      opacity: 1;
-      transform: none;
-      transition-delay: 0.2s;
-    }
+    .panel:focus-within,
     .panels:not(:hover):not(:focus-within) .panel:first-child {
-      flex: 2.2;
+      flex: 1.8;
     }
-    .panels:not(:hover):not(:focus-within) .panel:first-child .panel-text,
-    .panels:not(:hover):not(:focus-within) .panel:first-child .panel-uses,
-    .panels:not(:hover):not(:focus-within) .panel:first-child .btn {
+    /* The photo takes the height the text leaves. */
+    .panel-img {
+      flex: 1 1 auto;
+      aspect-ratio: auto;
+      min-height: 0;
+    }
+    .panel h3 {
+      font-size: var(--step-2);
+    }
+    /* A closed panel folds its text away (no height, transparent); it stays in the tab order, and focusing a link
+       opens the panel. */
+    .panel-more {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.6s var(--ease-out),
+        opacity 0.4s;
+    }
+    .panel-more-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+    .panel:hover .panel-more,
+    .panel:focus-within .panel-more,
+    .panels:not(:hover):not(:focus-within) .panel:first-child .panel-more {
+      grid-template-rows: 1fr;
       opacity: 1;
-      transform: none;
+      transition-delay: 0.15s;
+    }
+    /* Room for focus rings inside the folding box. */
+    .panel-more-inner {
+      padding: 4px;
+      margin: -4px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel,
+    .panel-more,
+    .panel-img :global(img) {
+      transition: none;
     }
   }
 </style>

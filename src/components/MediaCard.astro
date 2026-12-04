@@ -1,5 +1,5 @@
 ---
-// Photo card with gradient, title, excerpt and a "Read More" pill. Used for press features and resources.
+// Photo card: the photo on top in its own area, then title, excerpt and a "Read More" pill below it. Used for press features and resources.
 import Img from './Img.astro';
 import Icon from './Icon.astro';
 
@@ -51,21 +51,24 @@ const {
 </article>
 
 <style>
+  /* The photo has its own area at the top (fixed ratio, cover) and the text sits below it, never on top
+     (handbook 13: previews and text never overlap). When the card is stretched taller by its grid row,
+     the photo grows to fill the extra height and the text stays below. */
   .media-card {
-    min-height: 12rem;
-    justify-content: flex-end;
     background: var(--charcoal);
     color: var(--white);
-    isolation: isolate;
   }
   .media-card-img {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
+    position: relative;
+    flex: 1 0 auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
   }
   /* <Img> wraps the image in <picture>: let it fill the frame so the cover image reaches every edge. */
   .media-card-img :global(picture) {
-    height: 100%;
+    position: absolute;
+    inset: 0;
   }
   .media-card-img :global(img) {
     width: 100%;
@@ -75,12 +78,6 @@ const {
   }
   .media-card:hover .media-card-img :global(img) {
     transform: scale(1.05);
-  }
-  .media-card-img::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(0deg, rgb(10 12 8 / 0.9), rgb(10 12 8 / 0.35) 55%, rgb(10 12 8 / 0.05));
   }
   .media-card-body {
     display: flex;
@@ -112,5 +109,10 @@ const {
   }
   .media-card .btn:hover {
     color: var(--forest);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .media-card-img :global(img) {
+      transition: none;
+    }
   }
 </style>
