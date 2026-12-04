@@ -62,8 +62,13 @@ Photography was taken from the prototype file.
 
 - **School phone ban figures** on `/school-phone-bans` (35 / 26 / 5 / 1 states) come from the prototype. The migrated
   hub post says "20 states as of May 2025". Confirm the current numbers.
-- **Space-page stats** for Live Events and Commercial reuse figures that appear elsewhere in the prototype
-  (20M+ show attendees, 1M court visitors, 80+ jurisdictions, 55 countries, 40 arenas).
+- **Stats** follow the brand voice update (December 2026): only figures with a source on the site are used
+  (3M+ students and the NBER 80% figure from the NBER research post; 20M+ phones and 10,000+ events from the
+  Billboard post). The Commercial page still uses unsourced prototype figures (1M court visitors, 80+ jurisdictions,
+  55 countries), as does the FAQ's "27 countries" (other pages say 48). Confirm or source them before launch.
+- **Brand voice:** copy follows the Yondr Brand Messaging Guide (October 2026, internal): lead with people and the
+  experience, then protection, then the program; Yondr is a phone-free partner, not a pouch vendor. Commercial copy
+  stays generic until there is a reference partner.
 - **Testimonials:** the prototype's testimonial cards used placeholder text, so they were replaced with real, attributed
   press quotes. The video testimonials (James Ketley, Amy Richards) need video links before they can be added back.
 - **Products:** the live product pages have photos and names only. Add descriptions/specs to `src/data/products.ts`.

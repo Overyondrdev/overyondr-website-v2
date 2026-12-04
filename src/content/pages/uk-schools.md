@@ -1,6 +1,6 @@
 ---
 title: 'Phone-Free Learning Across the UK'
-description: 'Since 2014, we have led the charge to create phone-free schools, supporting thousands of pupils across the United Kingdom every day.'
+description: 'Yondr helps schools across the United Kingdom give pupils back a classroom where they can just be kids, with local partner support from launch onwards.'
 hero: uk-schools.jpg
 heroAlt: 'A teacher shows a group of secondary school pupils an object during a science lesson'
 cta:
@@ -8,11 +8,11 @@ cta:
   href: '/get-started'
 ---
 
-Since 2014, we have led the charge to create phone-free schools, supporting thousands of pupils across the United Kingdom every day. With UK-based partner support and implementation, Yondr is proud to work with schools to help pupils experience the focus, creativity, and relief that comes with a phone-free education.
+Since 2014, we have helped schools give pupils back a classroom where they can just be kids. Today we support thousands of pupils across the United Kingdom every day. With UK-based partner support and implementation, we work with schools as partners: you’re part of the process from the first conversation to long after launch.
 
 ## Our leading approach
 
-At Yondr, we believe the pouch is just one piece of the puzzle. The Yondr Phone-Free Schools Programme includes a suite of resources designed to ensure a seamless transition, based on 10+ years experience working with thousands of educators around the world.
+The pouch was never the hard part. The Yondr Phone-Free Schools Programme includes a suite of resources designed to ensure a seamless transition, based on 10+ years experience working with thousands of educators around the world.
 
 Our leading approach empowers schools:
 

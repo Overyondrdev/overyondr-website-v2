@@ -1,4 +1,5 @@
-// Use-case ("spaces") pages migrated verbatim from the live site. One entry per old URL.
+// Use-case ("spaces") pages migrated from the live site, one entry per old URL. Intros, summaries and
+// SEO descriptions were rewritten to the Yondr brand voice in December 2026; quotes are unchanged.
 // Images live in src/assets/images/usecases/<image>.
 
 export interface UseCase {
@@ -27,17 +28,17 @@ export const useCases: UseCase[] = [
     name: 'Schools',
     title: 'Schools',
     intro:
-      'Since 2014, Yondr has led the charge to create phone-free spaces, supporting millions of students around the world every day. With partner support and implementation based in all 50 states and over 48 countries, Yondr is proud to work with schools to help students experience the focus, creativity, and relief that comes with a phone-free education.',
+      'Since 2014, Yondr has helped schools give students back a classroom where they can just be kids. Today more than 3 million students start the day in a Yondr school, with partner support and implementation in all 50 states and over 48 countries.',
     sections: [
       {
-        heading: 'Our leading approach',
+        heading: 'More than a pouch',
         body: [
-          'At Yondr, we believe the pouch is just one piece of the puzzle. The Yondr Phone-Free Schools Program includes a suite of resources designed to ensure a seamless transition, based on 10+ years experience working with thousands of educators around the world.',
-          'Our leading approach empowers schools:',
+          'The pouch was never the hard part. The Yondr Phone-Free Schools Program is built on more than 10 years of working with thousands of educators around the world, so your rollout holds long after launch.',
+          'Every school partnership includes:',
           'Policy Consultation and Development',
           'Operational Planning and Equipment',
           'Training and Ongoing Support',
-          'Our unique, lockable pouch means students keep their phones, but cannot access them during the school day. Teachers no longer have to be the phone police, and pupils get a much needed 6-8 hour break from digital distractions.',
+          'Every student keeps their phone, locked in their own pouch, for the school day. Teachers no longer have to be the phone police, and students get a 6-8 hour break from digital distractions.',
         ],
       },
       {
@@ -63,11 +64,11 @@ export const useCases: UseCase[] = [
       },
     ],
     bullets: [
-      'Enhanced student engagement: Minimize distractions in the classroom and promote student engagement by eliminating the use of devices.',
-      'Improved classroom management: Teachers regain control of their classroom and foster more positive relationships with their students.',
+      'A better school day: Students are present enough to make eye contact, hold a conversation and engage in class, the conditions phones quietly remove.',
+      'Students protected: Students aren’t recorded without consent, and phones can’t be used for unauthorized activities or inappropriate content during the day.',
+      'Teachers back in charge: Teachers regain their classroom and build more positive relationships with their students.',
       'Better staff retention: Yondr has been instrumental in retaining school staff and cultivating a more pleasant work environment.',
-      'Improved safety and security: Students cannot use their devices for unauthorized activities or inappropriate content.',
-      'Sustainable results: Our solutions are tailored to the specific needs of each school, and our partners choose us for our instant results.',
+      'A program that holds: Every rollout is tailored to the school, with training, check-ins and ongoing partnership long after launch.',
     ],
     stats: [
       {
@@ -113,7 +114,7 @@ export const useCases: UseCase[] = [
     image: 'schools.jpg',
     imageAlt: 'Two students in school uniform unlocking their Yondr pouches at an unlocking base',
     seoDescription:
-      'Yondr has developed a unique product and program to allow schools to become phone-free, from arrival to dismissal',
+      'Yondr gives students back a classroom where they can just be kids: a phone-free program from arrival to dismissal, planned and run with your school.',
   },
   {
     slug: 'universities',
@@ -122,7 +123,7 @@ export const useCases: UseCase[] = [
     name: 'Universities',
     title: 'Universities',
     intro:
-      'We partner with colleges and post-secondary programs to build phone-free spaces that support focus, academic success, and well-being. By promoting responsible phone use without confiscation, we streamline logistics, ease stress, and ensure fairness—keeping the focus on what matters: the test, the lesson, the experience.',
+      'We partner with colleges and post-secondary programs to create phone-free spaces for focus, fairness and well-being. Students keep their phones, nothing is confiscated, and the focus stays on what matters: the test, the lesson, the experience.',
     sections: [
       {
         heading: 'Where Yondr works on campus',
@@ -207,7 +208,7 @@ export const useCases: UseCase[] = [
     image: 'universities.jpg',
     imageAlt: 'Students listening and raising hands in a university lecture room',
     seoDescription:
-      'We partner with colleges and post-secondary programs to build phone-free spaces that support focus, academic success, and well-being.',
+      'Yondr partners with colleges and universities to create phone-free testing centers, lecture halls and libraries. Students keep their phones; nothing is confiscated.',
   },
   {
     slug: 'camps',
@@ -287,7 +288,7 @@ export const useCases: UseCase[] = [
     name: 'Music',
     title: 'Music',
     intro:
-      'Phones have fundamentally changed live performances. Artists look out on a sea of smartphones instead of faces, and audiences are busy recording rather than truly engaging. Yondr is trusted by musicians around the world to create phone-free performances that fans will never forget.',
+      'Artists look out on a sea of smartphones instead of faces, and fans end up watching the show through a screen. Yondr is trusted by musicians around the world to protect the live moment, so fans are fully in it and nothing leaks before the artist is ready.',
     sections: [
       {
         body: [
@@ -342,7 +343,7 @@ export const useCases: UseCase[] = [
     image: 'music.jpg',
     imageAlt: 'Crowd in front of a brightly lit concert stage',
     seoDescription:
-      'Yondr is trusted by musicians around the world to create phone-free performances that fans will never forget',
+      'Yondr helps musicians protect the live moment: phone-free shows and tours where fans are fully in it and nothing leaks. It’s just a better show.',
   },
   {
     slug: 'comedy',
@@ -351,12 +352,12 @@ export const useCases: UseCase[] = [
     name: 'Comedy',
     title: 'Comedy',
     intro:
-      'Freedom of expression and audience connection are essential ingredients for great comedy. Yondr facilitates phone-free shows and tours for comedians across clubs, theaters, arenas, and amphitheaters all over the world.',
+      'Great comedy needs a room that’s fully in it and the freedom to try new material. Yondr runs phone-free shows and tours for comedians in clubs, theaters, arenas and amphitheaters around the world.',
     sections: [
       {
         heading: 'The new standard for comedy',
         body: [
-          'Phones disrupt the comedian’s creative process, and unwanted recording and sharing is problematic for artists trying out new jokes, perfecting their set, or protecting a tour’s worth of material. Yondr works with top comedians to help them reclaim the stage and put on their best show yet.',
+          'Phones disrupt the creative process, and unwanted recording is a real problem for comedians trying out new jokes, perfecting a set or protecting a tour’s worth of material. Yondr works with top comedians so new bits stay in the room until they’re ready.',
         ],
       },
       {
@@ -367,7 +368,7 @@ export const useCases: UseCase[] = [
     image: 'comedy.jpg',
     imageAlt: 'Theater marquee reading “Chris Rock Total Blackout Tour Sold Out”',
     seoDescription:
-      'Yondr facilitates phone-free shows and tours for comedians across clubs, theaters, arenas and amphitheaters all over the world',
+      'Phone-free comedy with Yondr: new material stays in the room, the audience is fully in it, and every show runs smoothly, from clubs to arenas.',
   },
   {
     slug: 'events',
@@ -376,7 +377,7 @@ export const useCases: UseCase[] = [
     name: 'Events & Weddings',
     title: 'Events & Weddings',
     intro:
-      'Yondr creates phone-free weddings, birthdays, family gatherings, private parties, retreats, corporate events, and more.',
+      'Yondr creates phone-free weddings, birthdays, family gatherings, private parties, retreats, corporate events and more, so guests are fully there and the day stays theirs.',
     sections: [
       {
         heading: 'Weddings',
@@ -421,7 +422,7 @@ export const useCases: UseCase[] = [
     image: 'events.jpg',
     imageAlt: 'Guests applauding a couple at an outdoor wedding ceremony',
     seoDescription:
-      'Yondr creates phone-free weddings, birthdays, family gatherings, private parties, retreats and corporate events and more',
+      'Phone-free weddings, birthdays, private parties and corporate events with Yondr: guests are fully there, and the day stays theirs.',
   },
   {
     slug: 'productions',
@@ -458,7 +459,7 @@ export const useCases: UseCase[] = [
     name: 'Courts',
     title: 'Make Your Courthouse Phone-Free',
     intro:
-      'Yondr provides the industry leading solution for cell phone security in courthouses around the world.',
+      'Yondr helps courthouses create a secure, focused and respectful space for legal proceedings. Visitors keep their phones with them, locked in a pouch, so nothing needs to be collected or stored.',
     sections: [
       {
         heading: 'Streamlined cellphone management for visitors.',
@@ -512,7 +513,7 @@ export const useCases: UseCase[] = [
     image: 'courts.jpg',
     imageAlt: 'A Yondr pouch and unlocking base',
     seoDescription:
-      'Yondr provides the industry leading solution for cell phone security in courthouses around the United States',
+      'Yondr helps courthouses create secure, focused, phone-free spaces for legal proceedings. Visitors keep their phones; nothing is collected or stored.',
   },
   {
     slug: 'workplace',
@@ -521,7 +522,7 @@ export const useCases: UseCase[] = [
     name: 'Workplace',
     title: 'Workplace',
     intro:
-      'Yondr is trusted by both Fortune 500 companies and small businesses to create phone-free work environments that encourage productivity, privacy, and ensure employee safety.',
+      'Yondr is trusted by Fortune 500 companies and small businesses alike to create phone-free spaces where people focus, speak openly and work safely.',
     sections: [
       {
         heading: 'Elevating workforce potential',
@@ -556,7 +557,7 @@ export const useCases: UseCase[] = [
     image: 'workplace.jpg',
     imageAlt: 'Colleagues working together around a whiteboard in a bright office',
     seoDescription:
-      'Yondr is trusted by both Fortune 500 companies and small businesses to create phone-free work environments.',
+      'Yondr helps workplaces of every size create phone-free spaces where people focus, speak openly and work safely.',
   },
   {
     slug: 'hospitality',
@@ -565,7 +566,7 @@ export const useCases: UseCase[] = [
     name: 'Hospitality',
     title: 'Hospitality',
     intro:
-      'Yondr offers tailored phone-free solutions for hotels, resorts, bars, and restaurants for your patrons or staff.',
+      'Yondr helps hotels, resorts, bars and restaurants create phone-free spaces where guests and staff are fully there, tailored to your venue.',
     sections: [
       {
         heading: 'Want to make your venue phone-free?',
@@ -575,7 +576,7 @@ export const useCases: UseCase[] = [
     image: 'hospitality.jpg',
     imageAlt: 'Guests seated at a warmly lit bar',
     seoDescription:
-      'Yondr offers tailored phone-free solutions for hotels, resorts, bars and restaurants for your patrons or staff',
+      'Phone-free hotels, resorts, bars and restaurants with Yondr: guests and staff fully there, with a program tailored to your venue.',
   },
   {
     slug: 'other',

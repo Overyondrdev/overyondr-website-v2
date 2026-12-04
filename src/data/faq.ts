@@ -1,4 +1,5 @@
-// FAQ content migrated verbatim from /faq
+// FAQ content migrated from /faq (some answers reworded to the Yondr brand voice in December 2026;
+// facts and policies unchanged)
 // The source page is a single flat list; questions are grouped here by topic.
 // The source has no commercial or at-home questions, so those groups are omitted.
 
@@ -19,11 +20,11 @@ export const faq: FaqGroup[] = [
     items: [
       {
         q: 'What Is Yondr?',
-        a: '<p>Yondr creates phone-free spaces for artists, comedians, teachers, organizations, and more. The Yondr system is a simple solution that allows you to maintain possession of your phone at all times.</p>',
+        a: '<p>Yondr helps organizations create phone-free spaces that actually work. Our program pairs durable, tamper-resistant equipment with implementation planning and ongoing partner support, so schools, artists, venues and organizations can restore attention, protect privacy and give people the freedom to be fully present. Nothing is confiscated: you keep your phone with you at all times.</p>',
       },
       {
         q: 'Will The Pouch Affect My Phone In Any Way?',
-        a: '<p>No</p>',
+        a: '<p>No. The pouch doesn’t affect your phone in any way.</p>',
       },
       {
         q: 'Are magnets used in Yondr unlocking bases?',
@@ -45,7 +46,7 @@ export const faq: FaqGroup[] = [
     items: [
       {
         q: 'What Is A Phone-Free School?',
-        a: '<p>A phone-free school is a distraction-free learning environment where students keep their smartphones and other personal technology (airpods/apple watches) in Yondr pouches from arrival to dismissal. Yondr works with thousands of schools across 27 countries and all 50 U.S. States.</p>',
+        a: '<p>A phone-free school is one where students keep their smartphones and other personal technology (like AirPods and Apple Watches) locked in their own Yondr pouch from arrival to dismissal. Nothing is confiscated, and students are free to just be kids for the day. Yondr works with thousands of schools across 27 countries and all 50 U.S. states.</p>',
       },
     ],
   },
@@ -55,7 +56,7 @@ export const faq: FaqGroup[] = [
     items: [
       {
         q: 'What Is A Phone-Free Show?',
-        a: '<p>At a phone-free show, artists and audiences can enjoy the performance in the moment and without distraction, creating a better experience for everyone. No cell phones, smart watches, cameras, or recording devices are permitted in the performance area.</p>',
+        a: '<p>At a phone-free show, artists and audiences are fully in the moment. It’s just a better show. No cell phones, smart watches, cameras or recording devices are permitted in the performance area, and everyone keeps their own phone, locked in a pouch.</p>',
       },
       {
         q: 'How Does It Work?',
@@ -87,7 +88,7 @@ export const faq: FaqGroup[] = [
       },
       {
         q: 'I didn’t know about the phone policy. What if I don’t want to do this?',
-        a: '<p>This is the show policy, and as a result we cannot allow entry to any guests with cell phones or smart watches if they are not secured in a Yondr pouch.</p>',
+        a: '<p>Phone-free is this show’s policy, so we can’t allow entry with a cell phone or smart watch that isn’t secured in a Yondr pouch. You keep your phone with you the whole time, and you can use it in a Phone Use Area whenever you need to.</p>',
       },
       {
         q: 'What happens if there is an emergency in the venue and I can’t access my phone?',
@@ -108,7 +109,7 @@ const additions: Record<string, FaqItem[]> = {
   general: [
     {
       q: 'How much do Yondr lockable phone pouches cost?',
-      a: '<p>Pricing depends on the size and type of program, whether that’s a single school, a district, a venue or a tour. <a href="/get-started">Tell us about your space</a> and our team will put together a quote.</p>',
+      a: '<p>Pricing depends on the size and type of program, whether that’s a single school, a district, a venue or a tour. Every program is tailored and includes the planning and support that make it work, not just the equipment. <a href="/get-started">Tell us about your space</a> and our team will put together a quote.</p>',
     },
     {
       q: 'How can I get in contact?',
@@ -122,7 +123,7 @@ const additions: Record<string, FaqItem[]> = {
     },
     {
       q: 'What if a student needs access to their phone for medical reasons?',
-      a: '<p>Yondr offers specialized pouches for students with medical needs, and schools set their own procedures for emergencies and exceptions. <a href="/get-started?space=education">Talk to our team</a> about your requirements.</p>',
+      a: '<p>Yondr offers pouches built for 504/IEP and medical accommodations, and schools set their own procedures for emergencies and exceptions. We help you plan for them before launch. <a href="/get-started?space=education">Talk to our team</a> about your requirements.</p>',
     },
     {
       q: 'How can I tell if there’s a school cell phone ban law in my state?',
