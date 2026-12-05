@@ -46,7 +46,7 @@ export const faq: FaqGroup[] = [
     items: [
       {
         q: 'What Is A Phone-Free School?',
-        a: '<p>A phone-free school is one where students keep their smartphones and other personal technology (like AirPods and Apple Watches) locked in their own Yondr pouch from arrival to dismissal. Nothing is confiscated, and students are free to just be kids for the day. Yondr works with thousands of schools across 27 countries and all 50 U.S. states.</p>',
+        a: '<p>A phone-free school is one where students keep their smartphones and other personal technology (like AirPods and Apple Watches) locked in their own Yondr pouch from arrival to dismissal. Nothing is confiscated, and students are free to just be kids for the day. Yondr works with thousands of schools across 48 countries and all 50 U.S. states.</p>',
       },
     ],
   },

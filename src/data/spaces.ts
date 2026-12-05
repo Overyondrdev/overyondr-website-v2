@@ -391,9 +391,8 @@ export const spaces: Space[] = [
       alt: 'A team meeting around a dark table with notebooks and glasses',
     },
     stats: [
-      { value: 1, suffix: 'M', label: 'Court visitors served annually' },
-      { value: 80, suffix: '+', label: 'Jurisdictions' },
-      { value: 55, label: 'Countries' },
+      { value: 20, suffix: 'M+', label: 'Phones secured across 10,000+ events' },
+      { value: 48, label: 'Countries' },
       { value: 12, label: 'Years creating phone-free spaces' },
     ],
     processIntro: 'Secure devices at the entrance and keep sensitive spaces sensitive.',

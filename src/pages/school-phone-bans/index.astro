@@ -14,13 +14,14 @@ const links = Object.fromEntries(
   states.filter((s) => s.data.abbr.length === 2).map((s) => [s.data.abbr, `/school-phone-bans/${s.id}`]),
 );
 const edu = getSpace('education');
+// Each item is reported in Yondr's 2024–2025 Reflection Survey of school administrators
+// (/blog/school-survey-results). Don't add outcomes that survey or the research doesn't report.
 const results = [
-  'More participation in classroom discussions',
-  'Higher face-to-face interaction with peers',
-  'Fewer in-school conflicts',
-  'Less social-media-linked bullying',
-  'Higher standardized test scores',
-  'Improved attendance',
+  'Students more attentive in class',
+  'More instructional time for teachers',
+  'Fewer phone-related behavioral incidents',
+  'More face-to-face time between students in lunch rooms and hallways',
+  'Teachers happier teaching in a phone-free school',
 ];
 ---
 
@@ -96,8 +97,8 @@ const results = [
         The Results Are In
       </h2>
       <p>
-        While more research is being conducted every day, teachers are already noticing a difference in their
-        classrooms. Educators have reported:
+        While more research is being conducted every day, schools are already noticing a difference. In our
+        <a href="/blog/school-survey-results">2024–2025 survey</a>, administrators at Yondr schools reported:
       </p>
       <ul class="check-list">
         {results.map((r, i) => (

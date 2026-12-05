@@ -62,11 +62,17 @@ Photography was taken from the prototype file.
 ### Before launch: content to confirm or replace
 
 - **School phone ban figures** on `/school-phone-bans` (35 / 26 / 5 / 1 states) come from the prototype. The migrated
-  hub post says "20 states as of May 2025". Confirm the current numbers.
+  hub post says "20 states as of May 2025". No public source matches them yet; confirm the current numbers (e.g.
+  against the Education Week, NCSL or Ballotpedia trackers) and cite the source next to them.
 - **Stats** follow the brand voice update (December 2026): only figures with a source on the site are used
   (3M+ students and the NBER 80% figure from the NBER research post; 20M+ phones and 10,000+ events from the
-  Billboard post). The Commercial page still uses unsourced prototype figures (1M court visitors, 80+ jurisdictions,
-  55 countries), as does the FAQ's "27 countries" (other pages say 48). Confirm or source them before launch.
+  Billboard post; 48 countries from overyondr.com `/yondr-global` and `/phone-free-schools`). The prototype's
+  unsourced court figures (1M court visitors, 80+ jurisdictions) and "55 countries" were removed in December 2026; put
+  them back only with a source.
+- **"The Results Are In"** on `/school-phone-bans` lists only outcomes reported in the 2024–2025 Reflection Survey
+  (`/blog/school-survey-results`). "Higher test scores" and "improved attendance" were removed: the NBER study found
+  average test-score effects close to zero (see the research comparison post), and no source reports better
+  attendance.
 - **Brand voice:** copy follows the Yondr Brand Messaging Guide (October 2026, internal): lead with people and the
   experience, then protection, then the program; Yondr is a phone-free partner, not a pouch vendor. Commercial copy
   stays generic until there is a reference partner.
