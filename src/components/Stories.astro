@@ -3,15 +3,16 @@
 import Img from './Img.astro';
 import Icon from './Icon.astro';
 import CarouselNav from './CarouselNav.astro';
-import type { Quote } from '../data/spaces';
+import type { Artist, Quote } from '../data/spaces';
 
 interface Props {
   id: string;
   title: string;
   text: string;
   quotes: Quote[];
+  artists?: Artist[];
 }
-const { id, title, text, quotes } = Astro.props;
+const { id, title, text, quotes, artists = [] } = Astro.props;
 ---
 
 <section class="stories surface-charcoal section" aria-labelledby={`${id}-title`} data-carousel>
@@ -21,6 +22,19 @@ const { id, title, text, quotes } = Astro.props;
         {title}
       </h2>
       <p>{text}</p>
+      {artists.length > 0 && (
+        <p class="stories-artists">
+          <span>Artists who have gone phone-free with Yondr:</span>{' '}
+          {artists.map((a, i) => (
+            <>
+              <a href={a.url} rel="noopener">
+                {a.name}
+              </a>
+              {i < artists.length - 1 ? ', ' : '.'}
+            </>
+          ))}
+        </p>
+      )}
       <CarouselNav label="story" />
     </div>
     <ul class="stories-track" data-track tabindex="0" aria-label={`${title}: scroll for more`}>
@@ -70,6 +84,15 @@ const { id, title, text, quotes } = Astro.props;
   .stories-head p {
     max-width: 38ch;
     opacity: 0.85;
+  }
+  .stories-head .stories-artists {
+    font-size: 0.95rem;
+  }
+  .stories-artists span {
+    font-weight: 600;
+  }
+  .stories-artists a {
+    text-underline-offset: 0.2em;
   }
   .stories-track {
     display: grid;

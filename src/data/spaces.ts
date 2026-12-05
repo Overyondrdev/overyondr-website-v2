@@ -23,6 +23,11 @@ export interface Quote {
   image?: string;
   url?: string;
 }
+/** An artist with a public press report of a Yondr phone-free show; `url` is that article. */
+export interface Artist {
+  name: string;
+  url: string;
+}
 export interface Resource {
   title: string;
   text: string;
@@ -41,7 +46,7 @@ export interface Space {
   steps: Step[];
   feature: { lead: string; rest: string; text: string; image: string; alt: string };
   benefits: { title: string; text: string; items: Benefit[] };
-  stories: { title: string; text: string; quotes: Quote[] };
+  stories: { title: string; text: string; quotes: Quote[]; artists?: Artist[] };
   movement?: { title: string; text: string; cta: { label: string; href: string } };
   resources: {
     title: string;
@@ -327,6 +332,31 @@ export const spaces: Space[] = [
           role: 'Founder & CEO, Yondr, to CNN',
           image: 'hero-blog.jpg',
           url: 'https://www.cnn.com/world/no-phones-concert-crowds-harry-styles-spc',
+        },
+        {
+          quote: 'How phone-locking service Yondr is looking to put concertgoers’ focus back on the music',
+          name: 'Rolling Stone, 2018',
+          role: 'Artists to Fans: Put Your Phones Away!',
+          image: 'band-stage.jpg',
+          url: 'https://www.rollingstone.com/music/music-features/artists-to-fans-put-your-phones-away-202263/',
+        },
+      ],
+      artists: [
+        {
+          name: 'Phoebe Bridgers',
+          url: 'https://www.rollingstone.com/music/music-news/phoebe-bridgers-2026-tour-dates-1235571770/',
+        },
+        {
+          name: 'Paul McCartney',
+          url: 'https://www.ticketnews.com/2025/09/paul-mccartney-plans-phone-free-show-santa-barbara-bowl',
+        },
+        {
+          name: 'Madonna',
+          url: 'https://www.cbsnews.com/losangeles/news/wanna-see-madonna-live-leave-your-cell-phone-at-the-door/',
+        },
+        {
+          name: 'Lady Gaga',
+          url: 'https://lancasteronline.com/features/entertainment/we-saw-tony-bennett-and-lady-gaga-at-radio-city-heres-how-yondr-pouches-affected/article_96643288-f927-11eb-931a-5f34744938ea.html',
         },
       ],
     },
