@@ -90,7 +90,13 @@ const breadcrumb = {
     items={s.benefits.items}
   />
 
-  <Stories id={`${s.slug}-stories`} title={s.stories.title} text={s.stories.text} quotes={s.stories.quotes} />
+  <Stories
+    id={`${s.slug}-stories`}
+    title={s.stories.title}
+    text={s.stories.text}
+    quotes={s.stories.quotes}
+    artists={s.stories.artists}
+  />
 
   {s.movement && (
     <section class="movement surface-charcoal" aria-labelledby="movement-title">

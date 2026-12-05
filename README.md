@@ -69,6 +69,9 @@ Photography was taken from the prototype file.
   Billboard post; 48 countries from overyondr.com `/yondr-global` and `/phone-free-schools`). The prototype's
   unsourced court figures (1M court visitors, 80+ jurisdictions) and "55 countries" were removed in December 2026; put
   them back only with a source.
+- **Eventbrite phone-free events figure:** add only after checking the Eventbrite article directly; credit Eventbrite.
+- **Artist names** on Live Events (`stories.artists` in `src/data/spaces.ts`): only artists with a public press report
+  of a Yondr phone-free show, each linked to that article. No private events or weddings.
 - **"The Results Are In"** on `/school-phone-bans` lists only outcomes reported in the 2024–2025 Reflection Survey
   (`/blog/school-survey-results`). "Higher test scores" and "improved attendance" were removed: the NBER study found
   average test-score effects close to zero (see the research comparison post), and no source reports better
