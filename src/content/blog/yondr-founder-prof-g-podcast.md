@@ -1,6 +1,6 @@
 ---
 title: '“What Have Smartphones Done to Us?” Yondr Founder on Prof G’s First Time Founders'
-description: 'Yondr founder Graham Dugoni joins the First Time Founders podcast to discuss phone use in schools, student well-being, and the mission behind creating distraction-free spaces.'
+description: 'Yondr founder Graham Dugoni joins the First Time Founders podcast to discuss phones in schools, student well-being and distraction-free spaces.'
 date: 2025-07-11
 category: News
 image: ../../assets/blog/yondr-founder-prof-g-podcast.jpg

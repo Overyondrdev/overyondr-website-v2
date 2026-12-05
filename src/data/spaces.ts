@@ -57,7 +57,7 @@ export const spaces: Space[] = [
     name: 'Education',
     card: {
       title: 'Off To Learn',
-      text: 'Create calmer, more engaged learning environments. Our phone-free program is designed to help students experience the focus, creativity, and relief that comes with a phone-free school day.',
+      text: 'Give students back a classroom where they can just be kids: present, engaged and free from the risks unmanaged phones bring. A program built for the realities of a school building.',
       cta: 'Yondr For Education',
       image: 'library-reading.jpg',
       alt: 'A student lying on a library floor reading a book',
@@ -65,27 +65,27 @@ export const spaces: Space[] = [
     seo: {
       title: 'Phone-Free Schools',
       description:
-        'Yondr helps schools create phone-free classrooms with lockable pouches students keep with them, so focus, connection and learning come first.',
+        'Yondr is the phone-free program that gives students back a classroom where they can just be kids. Nothing confiscated, and a system schools can run every day.',
     },
     hero: {
       title: 'Off To Learn',
-      intro: 'Supporting distraction-free learning to help students succeed.',
-      body: 'With Yondr, you’ll gain the tools to create classrooms where focus comes naturally. Putting down devices and picking up schoolwork, our secure phone storage systems ensure academic growth remains the top priority.',
+      intro: 'Helping create spaces where kids are free to just be kids.',
+      body: 'Yondr is the phone-free program that gives students back a classroom where they can be present, engaged and free from the risks unmanaged phones introduce, without confiscation or disruption to the school day. We are your partners, and you are very much a part of the process.',
       image: 'hero-education.jpg',
       alt: 'A row of colourful school lockers',
     },
     stats: [
-      { value: 2.5, decimals: 1, suffix: 'M+', label: 'Students supported daily' },
-      { value: 84, suffix: '%', label: 'More engaged students' },
-      { value: 180, label: 'Hours of reclaimed instruction' },
-      { value: 80, display: '50–80%', label: 'Decline in cyberbullying' },
+      { value: 3, suffix: 'M+', label: 'Students start the day in a Yondr school' },
+      { value: 80, suffix: '%', label: 'Less classroom phone use (NBER study)' },
+      { value: 50, label: 'U.S. states with Yondr schools' },
+      { value: 12, label: 'Years creating phone-free spaces' },
     ],
     processIntro:
-      'A simple daily routine that takes seconds, keeps phones with their owners, and gives teachers back the classroom.',
+      'A daily routine that takes seconds. Every student keeps their phone, nothing is confiscated, and teachers get the classroom back.',
     steps: [
       {
         title: 'Arrive and secure',
-        text: 'Students place their phones in a Yondr pouch as they arrive and close it with a single push. No collection bins, no confiscation.',
+        text: 'Students place their phones in their own Yondr pouch as they arrive and close it with one push. No collection bins, no confiscation.',
         image: 'pouch-hands.jpg',
         alt: 'A student holding a Yondr pouch with a phone inside',
       },
@@ -97,7 +97,7 @@ export const spaces: Space[] = [
       },
       {
         title: 'Learn without the pull',
-        text: 'With notifications out of reach, classrooms get quieter, conversations get longer and attention returns to the lesson.',
+        text: 'With the phone out of the way, students make eye contact, hold a conversation, take social risks and actually learn.',
         image: 'classroom-table.jpg',
         alt: 'Students working together at a classroom table',
       },
@@ -111,29 +111,29 @@ export const spaces: Space[] = [
     feature: {
       lead: 'Built For',
       rest: 'Better Learning',
-      text: 'Our phone pouch program is a fast and easy-to-implement method for managing academic cell phone use. Available across a range of applications, we help educators lead students to better choices throughout their learning experiences.',
+      text: 'Anyone can sell you a pouch. Our program comes with a designated implementation specialist, policy consultation, teacher orientation and training, pouches built for 504/IEP and medical needs, and check-ins through the year. We help you write policies your teachers will actually enforce.',
       image: 'hallway-lockers.jpg',
       alt: 'Students walking down a school hallway lined with lockers',
     },
     benefits: {
-      title: 'Less Distraction. More Growth.',
-      text: 'When you turn off devices, you unlock new opportunities. Explore what’s possible with phone-free spaces for education.',
+      title: 'Present. Protected. Supported.',
+      text: 'When the phone’s out of the way, everyone in the building feels the difference.',
       items: [
         {
-          title: 'Healthier for students',
-          text: 'Encourage real-world engagement over digital distraction. Promote a safer school experience focused on education. Lower social media-related stress, and prevent cyberbullying and online harm.',
+          title: 'A better school day',
+          text: 'A classroom and campus where students are present enough to make eye contact, hold a conversation, sit and listen, and actually learn. Free to grow, to experiment and to just be a kid.',
           image: 'backpack-brick.jpg',
           alt: 'Two students sitting by a brick wall with Yondr pouches',
         },
         {
-          title: 'Easier classroom management',
-          text: 'Teachers stop policing phones. The pouch does the enforcing, so lessons start on time and stay on track.',
+          title: 'Students and staff protected',
+          text: 'Students aren’t recorded without consent in locker rooms, hallways or classrooms. Teachers keep their authority and the trust between students and staff, and the school is protected from the exposure unmanaged recording creates.',
           image: 'classroom-students.jpg',
           alt: 'A full classroom of students facing their teacher',
         },
         {
-          title: 'Stronger academic integrity',
-          text: 'With phones locked away during class and exams, students show what they actually know.',
+          title: 'A program that holds',
+          text: 'Teachers stop being the phone police. Year one can be hard; year two is when it pays off, and we get you there with training, check-ins and a yearly review.',
           image: 'writing-notebook.jpg',
           alt: 'A student writing by hand in a notebook',
         },
@@ -141,7 +141,7 @@ export const spaces: Space[] = [
     },
     stories: {
       title: 'Real Classrooms. Real Stories.',
-      text: 'Millions of students use Yondr every day. Here’s what educators and reporters are seeing in phone-free schools.',
+      text: 'More than 3 million students start the day in a Yondr school. Here’s what educators and reporters are seeing.',
       quotes: [
         {
           quote:
@@ -173,12 +173,12 @@ export const spaces: Space[] = [
     },
     movement: {
       title: 'Leading The Way',
-      text: 'A movement is starting. More and more districts are shifting away from cell phones and towards Yondr.',
+      text: 'More and more schools and states are choosing phone-free days. See where your state stands, and how we help schools put a new law into practice.',
       cta: { label: 'School Phone Bans', href: '/school-phone-bans' },
     },
     resources: {
       title: 'Unlock What’s Possible',
-      text: 'Need help affording a phone-free program at your school? Our funding guide walks you through implementing Yondr using federal, state, and local funding.',
+      text: 'Funding, policy and planning are the hard part. These guides help with the first steps, and our team is here for the rest.',
       items: [
         {
           title: 'Funding Guide',
@@ -207,7 +207,7 @@ export const spaces: Space[] = [
       ],
       feature: {
         title: 'Talk To Our Education Team',
-        text: 'Get a plan for your school or district, from first pilot to full rollout.',
+        text: 'A plan for your school or district, from first pilot to full rollout and the years after.',
         image: 'teacher-students.jpg',
         href: '/get-started?space=education',
         cta: 'Get Started',
@@ -219,7 +219,7 @@ export const spaces: Space[] = [
     name: 'Live Events',
     card: {
       title: 'Off To Experience',
-      text: 'Phone-free shows let audiences be fully present and performers be fully free. Yondr is trusted by artists, comedians and venues to create experiences people never forget.',
+      text: 'Protect the live moment and the people creating it. Phone-free shows where fans are fully in it, without pat-downs, confiscation or friction at the door.',
       cta: 'Yondr For Live Events',
       image: 'band-stage.jpg',
       alt: 'A band performing on a small stage',
@@ -227,22 +227,22 @@ export const spaces: Space[] = [
     seo: {
       title: 'Phone-Free Live Events',
       description:
-        'Phone-free concerts, comedy and events with Yondr. Protect your performance, prevent leaks and give audiences a show they’ll actually remember.',
+        'Yondr protects the live moment: phone-free concerts, comedy and events where fans are fully in it and nothing leaks. No confiscation, no friction.',
     },
     hero: {
       title: 'Off To Experience',
-      intro: 'Protecting live moments from unwanted interruption.',
-      body: 'There’s something magical about live events. The shared sense of connection. That feeling in the air. It’s a once-in-a-lifetime moment. Yondr gives you the security you need to preserve that excitement. No unwanted recordings. No audience distraction. Just the memories everyone gathered to make.',
+      intro: 'It’s just a better show.',
+      body: 'A room where the audience is fully in it: free to laugh, cry, dance and be seen trying, without watching the show through a screen. Yondr protects that moment, and the people creating it, show after show, without pat-downs, confiscation or friction at the door.',
       image: 'hero-live.jpg',
       alt: 'Friends around a bar table with a Yondr pouch beside their drinks',
     },
     stats: [
-      { value: 20, suffix: 'M+', label: 'People have experienced a Yondr show' },
-      { value: 40, label: 'Major arenas in Europe and USA' },
-      { value: 55, label: 'Countries' },
-      { value: 12, label: 'Years pioneering phone-free spaces' },
+      { value: 20, suffix: 'M+', label: 'Phones secured at Yondr events' },
+      { value: 10000, display: '10,000+', label: 'Phone-free events' },
+      { value: 12, label: 'Years creating phone-free spaces' },
     ],
-    processIntro: 'Fast at the door, invisible during the show, and quick on the way out.',
+    processIntro:
+      'Fast at the door, invisible during the show, quick on the way out. Every phone stays with its owner.',
     steps: [
       {
         title: 'Pouch at the door',
@@ -252,7 +252,7 @@ export const spaces: Space[] = [
       },
       {
         title: 'Keep it with you',
-        text: 'Guests hold on to their own phone the whole time. Nothing is collected or stored.',
+        text: 'Guests keep their own phone the whole night. Nothing is handed over or confiscated.',
         image: 'man-laughing.jpg',
         alt: 'A man laughing during a night out',
       },
@@ -272,37 +272,37 @@ export const spaces: Space[] = [
     feature: {
       lead: 'Making',
       rest: 'Memories Count',
-      text: 'Whether it’s a headline tour or heartfelt talk, our lockable phone pouches give venues the confidence they need to host live events centered on interaction.',
+      text: 'From a 200-capacity club to an arena, we bring a turnkey, white-glove experience: daily logistics and crowd-flow planning, policy consultation and ticket support, so nothing falls on your own staff.',
       image: 'bar-friends.jpg',
       alt: 'Friends laughing around a table at a phone-free bar',
     },
     benefits: {
-      title: 'Live In The Moment',
-      text: 'When you set down cell phones, you open up space to celebrate. Step into something new with device-free spaces for live events.',
+      title: 'You Had To Be There',
+      text: 'When the phone’s away, everyone in the room feels it: on stage, in the crowd and at the door.',
       items: [
         {
-          title: 'Privacy protected',
-          text: 'With Yondr’s secure smartphone storage, there’s no need to worry about unwanted recordings or content leaks. Keep experiences unique, let “you had to be there” moments shine, and create a safe space for performers.',
+          title: 'A better show',
+          text: 'No glowing screens, no flashes. A room fully tuned in to the stage, free to laugh, cry and dance, and a night people describe as “you had to be there.”',
+          image: 'comedian.jpg',
+          alt: 'A comedian performing with a microphone',
+        },
+        {
+          title: 'Artists and audiences protected',
+          text: 'Unreleased songs, new material and vulnerable moments stay in the room until the artist is ready. Fans’ reactions and their night out stay private, and the artist decides what goes online.',
           image: 'cocktail-pouch.jpg',
           alt: 'A bartender serving a drink next to a Yondr pouch',
         },
         {
-          title: 'Devices managed without delay',
-          text: 'Pouching takes seconds per guest and unlocking takes even less, with trained staff and clear signage at every entrance.',
+          title: 'Fast at the door',
+          text: 'Pouching takes seconds per guest and unlocking takes even less. Crowd-flow planning, trained staff and clear signage keep the line moving, show after show.',
           image: 'party-dance.jpg',
           alt: 'Two women dancing at a party',
-        },
-        {
-          title: 'Performances uninterrupted',
-          text: 'No glowing screens, no flashes, no heckles from the internet. Just a room fully tuned in to the stage.',
-          image: 'comedian.jpg',
-          alt: 'A comedian performing with a microphone',
         },
       ],
     },
     stories: {
       title: 'Real Experiences Enjoyed',
-      text: 'Major performers count on Yondr to bring their events to life. Here’s what audiences and the press say about going phone-free.',
+      text: 'Some of the biggest names in entertainment trust Yondr with their shows. Here’s what audiences and the press say about going phone-free.',
       quotes: [
         {
           quote:
@@ -332,7 +332,7 @@ export const spaces: Space[] = [
     },
     resources: {
       title: 'Resources For Live Events',
-      text: 'Need help making your phone-free event a reality? We’re here to help make the transition as easy as singing along to your favorite song.',
+      text: 'Planning a phone-free show? We work out the logistics with you, from the first conversation to the last night of the tour.',
       items: [
         {
           title: 'How Phone-Free Events Work',
@@ -373,7 +373,7 @@ export const spaces: Space[] = [
     name: 'Commercial',
     card: {
       title: 'Off To Work',
-      text: 'Keep workplaces, courthouses and productions focused and confidential. Our secure phone storage helps teams protect sensitive information and do their best work.',
+      text: 'Some moments deserve everyone’s full attention. We help workplaces, courthouses and productions create phone-free spaces where people can focus and speak openly.',
       cta: 'Yondr For Work',
       image: 'desk-hands.jpg',
       alt: 'Hands working over papers on a desk',
@@ -381,12 +381,12 @@ export const spaces: Space[] = [
     seo: {
       title: 'Phone-Free Workplaces & Courts',
       description:
-        'Yondr secures phones in workplaces, courthouses and productions to protect confidential information, prevent recording and improve focus.',
+        'Yondr helps workplaces, courthouses and productions create phone-free spaces where people focus, speak openly and keep sensitive moments private.',
     },
     hero: {
       title: 'Off To Work',
-      intro: 'Keeping workplaces focused, confidential, and operating at their fullest potential.',
-      body: 'Your workspace sets the mood for your productivity. With Yondr, on-site distractions are a thing of the past. Securely store phones, increase employee efficiency, and establish a space where successful ideas thrive.',
+      intro: 'For the moments that deserve full attention.',
+      body: 'Some rooms work best when everyone is fully there: a meeting, a hearing, a set. Yondr helps you create phone-free spaces where people focus, speak openly and keep what happens in the room private. Everyone keeps their phone.',
       image: 'hero-commercial.jpg',
       alt: 'A team meeting around a dark table with notebooks and glasses',
     },
@@ -394,7 +394,7 @@ export const spaces: Space[] = [
       { value: 1, suffix: 'M', label: 'Court visitors served annually' },
       { value: 80, suffix: '+', label: 'Jurisdictions' },
       { value: 55, label: 'Countries' },
-      { value: 12, label: 'Years pioneering phone-free spaces' },
+      { value: 12, label: 'Years creating phone-free spaces' },
     ],
     processIntro: 'Secure devices at the entrance and keep sensitive spaces sensitive.',
     steps: [
@@ -426,31 +426,31 @@ export const spaces: Space[] = [
     feature: {
       lead: 'Made To Work',
       rest: 'With You',
-      text: 'Our magnetic phone pouches are an easy-to-implement solution for better work days. Available across industries, our thoughtfully designed system helps guarantee real privacy and productivity.',
+      text: 'Every space is different, so we plan it with you: how people arrive, where phones are unlocked and what happens in between. Simple for your team, clear for everyone who walks in.',
       image: 'office-writing.jpg',
       alt: 'A person writing in a notebook at a desk',
     },
     benefits: {
-      title: 'Work Smarter, Not Harder',
-      text: 'When you build a workspace without devices, innovation takes root. Discover the benefits of going mobile phone-free.',
+      title: 'Full Attention, Fully Protected',
+      text: 'When the phones are away, people listen, speak openly and get more done together.',
       items: [
         {
-          title: 'Confidential information safeguarded',
-          text: 'Reduce security risks and keep trade secrets on lockdown. Storing devices prevents leaks and keeps intellectual property protected. Protect client privacy and stop unauthorized recording.',
+          title: 'Everyone fully in the room',
+          text: 'Meetings stay on track, conversations go deeper, and customers get your team’s full attention.',
+          image: 'desk-hands.jpg',
+          alt: 'Hands over a desk covered in documents',
+        },
+        {
+          title: 'Sensitive information protected',
+          text: 'No cameras or recorders in the room. Confidential conversations, client privacy and intellectual property stay where they belong.',
           image: 'office-women.jpg',
           alt: 'Two colleagues talking in an office',
         },
         {
-          title: 'Streamlined and safe operations',
-          text: 'A consistent, visible process at the door replaces ad-hoc rules, sign-in sheets and lockers.',
+          title: 'A process that holds',
+          text: 'A consistent, visible routine at the door replaces ad-hoc rules, sign-in sheets and lockers.',
           image: 'sticky-notes.jpg',
           alt: 'Sticky notes on a glass wall',
-        },
-        {
-          title: 'Increased productivity and professionalism',
-          text: 'Meetings run shorter, attention runs longer, and customers get the full attention of your team.',
-          image: 'desk-hands.jpg',
-          alt: 'Hands over a desk covered in documents',
         },
       ],
     },
@@ -476,7 +476,7 @@ export const spaces: Space[] = [
     },
     resources: {
       title: 'Resources For Institutions',
-      text: 'Need help transitioning your workplace to be smartphone-free? We’re happy to make it a team effort.',
+      text: 'Planning a phone-free workplace, courthouse or production? We’ll work it out with you.',
       items: [
         {
           title: 'Commercial FAQ',

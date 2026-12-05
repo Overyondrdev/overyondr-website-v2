@@ -50,6 +50,11 @@
 
   /* Space & layout */
   --gutter: clamp(1rem, 0.5rem + 2.4vw, 2.5rem);
+  /* The right-hand gutter. Equal to --gutter, except where the team feedback widget is on the page (the dev
+     preview): its tab is fixed to the right edge, so content keeps that strip clear (handbook 13). */
+  --tab-room: 52px;
+  --tab-clear: 0px;
+  --gutter-end: max(var(--gutter), var(--tab-clear));
   --section: clamp(4rem, 2.5rem + 6vw, 8.5rem);
   --max: 88rem;
   --radius-sm: 8px;
@@ -202,9 +207,18 @@ h4 {
 }
 
 /* ---------- Layout ---------- */
+:root:has(script[src^='https://feedback.overyondrdev.com/']) {
+  --tab-clear: var(--tab-room);
+}
+@media (max-width: 480px) {
+  :root {
+    --tab-room: 40px;
+  }
+}
 .container {
-  width: min(100% - 2 * var(--gutter), var(--max));
-  margin-inline: auto;
+  width: min(100% - var(--gutter) - var(--gutter-end), var(--max));
+  margin-left: max(var(--gutter), (100% - var(--max)) / 2);
+  margin-right: auto;
 }
 .section {
   padding-block: var(--section);

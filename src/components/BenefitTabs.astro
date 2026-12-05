@@ -100,13 +100,15 @@ const { id, title, text, items, surface = 'surface-cream' } = Astro.props;
     object-fit: cover;
   }
   .bt-panel figcaption {
-    padding: 1rem var(--gutter);
+    padding: 1rem var(--gutter-end) 1rem var(--gutter);
     background: var(--lime);
     color: var(--forest);
     font-size: 0.92rem;
     font-weight: 500;
   }
+  /* The tabs run to the right edge, clear of the feedback tab on the dev preview (handbook 13). */
   .bt-list {
+    margin-right: var(--tab-clear);
     display: grid;
     grid-auto-rows: 1fr;
   }
@@ -125,7 +127,8 @@ const { id, title, text, items, surface = 'surface-cream' } = Astro.props;
     font-size: var(--step-2);
     letter-spacing: -0.015em;
     line-height: 1.15;
-    opacity: 0.45;
+    /* Dimmed, but still above WCAG AA contrast on the cream and forest surfaces. */
+    opacity: 0.68;
     transition:
       opacity 0.3s,
       background 0.3s,

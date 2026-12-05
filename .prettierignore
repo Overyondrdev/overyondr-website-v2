@@ -7,3 +7,4 @@ src/assets
 worker/yondr-session.js
 .wrangler
 .lighthouseci
+scripts/layout.mjs

@@ -171,12 +171,14 @@ const article = {
     background: linear-gradient(0deg, rgb(10 12 8 / 0.95), rgb(10 12 8 / 0.3) 60%, rgb(10 12 8 / 0.45));
   }
   .ph-inner {
+    container-type: inline-size;
     display: grid;
     gap: 1rem;
     justify-items: start;
   }
+  /* A long single word (an all-caps title) shrinks to fit a phone's column instead of running off it. */
   .ph-inner h1 {
-    font-size: clamp(2.2rem, 1.6rem + 2.6vw, 4rem);
+    font-size: min(clamp(2.2rem, 1.6rem + 2.6vw, 4rem), 9.6cqi);
     max-width: 26ch;
   }
   .ph-back {
