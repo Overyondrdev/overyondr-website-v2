@@ -1,6 +1,6 @@
 ---
 title: 'Phone-Free Learning Across Ireland'
-description: 'Since 2014, we have led the charge to create phone-free schools, supporting thousands of pupils across Ireland every day.'
+description: 'Yondr helps schools across Ireland give pupils back a classroom where they can just be kids, with local partner support from launch onwards.'
 hero: roi.jpg
 heroAlt: 'A grey Yondr pouch holding a phone, surrounded by a paper plane, pens, a paintbrush and a highlighter'
 cta:
@@ -8,7 +8,7 @@ cta:
   href: '/get-started'
 ---
 
-Since 2014, we have led the charge to create phone-free schools, supporting thousands of pupils across Ireland every day. With Ireland-based partner support and implementation, Yondr is proud to work with schools to help pupils experience the focus, creativity, and relief that comes with a phone-free education.
+Since 2014, we have helped schools give pupils back a classroom where they can just be kids. Today we support thousands of pupils across Ireland every day. With Ireland-based partner support and implementation, we work with schools as partners: you’re part of the process from the first conversation to long after launch.
 
 ## Unlock new funding for secure storage of mobile phones
 
@@ -26,7 +26,7 @@ The Ireland Department of Education announced new funding to support the secure 
 
 ## Our leading approach
 
-At Yondr, we believe the pouch is just one piece of the puzzle. The Yondr Phone-Free Schools Program includes a suite of resources designed to ensure a seamless transition, based on 10+ years experience working with thousands of educators around the world.
+The pouch was never the hard part. The Yondr Phone-Free Schools Program includes a suite of resources designed to ensure a seamless transition, based on 10+ years experience working with thousands of educators around the world.
 
 Our leading approach empowers schools:
 

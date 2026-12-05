@@ -16,6 +16,7 @@ npm ci
 npm run dev      # http://localhost:4321
 npm run build    # type check + build + Squarespace-CDN check
 npm run check:links
+npm run check:layout # after a build: layout check of every page at 375–1440 px (see "Layout check")
 npm run preview  # after a build: the real Worker (sign-in, redirects, widget) via wrangler dev
 npm run screenshots  # full-page desktop + mobile screenshots and a scroll-through video into walkthrough/
 ```
@@ -62,13 +63,48 @@ Photography was taken from the prototype file.
 
 - **School phone ban figures** on `/school-phone-bans` (35 / 26 / 5 / 1 states) come from the prototype. The migrated
   hub post says "20 states as of May 2025". Confirm the current numbers.
-- **Space-page stats** for Live Events and Commercial reuse figures that appear elsewhere in the prototype
-  (20M+ show attendees, 1M court visitors, 80+ jurisdictions, 55 countries, 40 arenas).
+- **Stats** follow the brand voice update (December 2026): only figures with a source on the site are used
+  (3M+ students and the NBER 80% figure from the NBER research post; 20M+ phones and 10,000+ events from the
+  Billboard post). The Commercial page still uses unsourced prototype figures (1M court visitors, 80+ jurisdictions,
+  55 countries), as does the FAQ's "27 countries" (other pages say 48). Confirm or source them before launch.
+- **Brand voice:** copy follows the Yondr Brand Messaging Guide (October 2026, internal): lead with people and the
+  experience, then protection, then the program; Yondr is a phone-free partner, not a pouch vendor. Commercial copy
+  stays generic until there is a reference partner.
 - **Testimonials:** the prototype's testimonial cards used placeholder text, so they were replaced with real, attributed
   press quotes. The video testimonials (James Ketley, Amy Richards) need video links before they can be added back.
 - **Products:** the live product pages have photos and names only. Add descriptions/specs to `src/data/products.ts`.
 - **FAQ:** questions marked "Additional questions from the V3 prototype" in `src/data/faq.ts` have new answers to review.
 - **Process steps / benefit captions** where the prototype had lorem ipsum (in `src/data/spaces.ts`) are new copy.
+
+## Layout check
+
+`npm run check:layout` (after `npm run build`) applies the platform's layout rules (handbook 13, "Previews, text and
+the feedback tab") to every built page at 375, 768, 1024, 1280 and 1440 px, and exits 1 with a list of problems:
+
+- **horizontal scroll**;
+- **text over a photo inside a card** (`.card`, `.panel`, `.space-card`, `.story`, `.blog-card`): photos get their own
+  area (fixed ratio, `object-fit: cover`) with the text below or beside them, never on top;
+- **clipped** headings, labels, buttons and links;
+- anything important **under the feedback tab** at the right edge;
+- **spill** out of a card.
+
+It serves `dist/` as `https://v2.overyondrdev.com` with the feedback widget added as the Worker adds it (the tab and the
+website toolbar in their real places; the widget's API is answered locally, nothing reaches the feedback tool). The
+pinned `/timeline` track is measured at several points of its scroll. Options: `--pages /,/faq`, `--widths 375,1280`,
+`--shots DIR` (2x full-page screenshots), `--base http://localhost:8787` (a running `npm run preview` instead of
+`dist/`). It uses a globally installed Playwright (`npm i -g playwright && npx playwright install chromium`; Claude cloud
+sessions have one) or the repository's dev dependency, and skips with a message without either. Not in CI yet: run it
+before a design change.
+
+`scripts/layout.mjs` is a **byte-identical copy** of the canonical helper in overyondr-website-v1
+(`scripts/layout.mjs`): never edit it here; copy it unchanged when the canonical one changes.
+
+Room for the feedback tab: on the dev preview (where the widget's script is on the page) `--gutter-end` (the right
+gutter) and `--tab-clear` (for things that run to the right edge) in `src/styles/global.css` keep the tab's strip
+clear. On overyondr.com, without the widget, both fall back to the normal gutter and 0. Hero headlines over photos
+(`PageHero`, the home hero, the blog headers, the quote banner) are the one deliberate overlay, outside cards: their
+scrims keep the text at 4.5:1 or better (measured against the photo behind each line, December 2026). Keep the scrim
+when changing a hero photo.
 
 ## Forms
 

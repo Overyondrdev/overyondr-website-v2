@@ -14,7 +14,7 @@ interface Props {
 const {
   variant = 'default',
   title = variant === 'spotlight' ? 'Media Spotlight' : 'Press',
-  text = 'Yondr has been recognized by major media outlets as the pioneer and creator of phone-free spaces. Explore articles to learn more about our industry expertise and real-world impact.',
+  text = 'Phone-free schools and shows have made headlines around the world. Here’s what reporters saw when the phones went away.',
   surface = 'surface-cream',
 } = Astro.props;
 const [cnn, forbes, vox, wsj] = p.cards;
@@ -153,6 +153,10 @@ const [cnn, forbes, vox, wsj] = p.cards;
     .bento-default :global(.b-wide) {
       grid-column: 1 / 3;
       grid-row: 3;
+    }
+    /* A wide card's photo is a letterbox, so the row stays level with the press cards beside it. */
+    .bento :global(.b-wide .media-card-img) {
+      aspect-ratio: 21 / 9;
     }
     .bento-default :global(.b-c3) {
       grid-column: 3;

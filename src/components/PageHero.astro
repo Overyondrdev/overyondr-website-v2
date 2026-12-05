@@ -92,13 +92,21 @@ const {
     height: 100%;
     object-fit: cover;
   }
+  /* The headline sits on the photo by design: the scrim keeps every line at 4.5:1 or better, whatever the photo
+     (at least 0.6 black wherever the copy can reach; handbook 13). */
   .hero-media::after {
     content: '';
     position: absolute;
     inset: 0;
     background:
       linear-gradient(180deg, rgb(10 12 8 / 0.55) 0%, rgb(10 12 8 / 0) 28%),
-      linear-gradient(0deg, rgb(10 12 8 / 0.92) 0%, rgb(10 12 8 / 0.55) 38%, rgb(10 12 8 / 0) 70%);
+      linear-gradient(
+        0deg,
+        rgb(10 12 8 / 0.92) 0%,
+        rgb(10 12 8 / 0.7) 40%,
+        rgb(10 12 8 / 0.6) 75%,
+        rgb(10 12 8 / 0.35) 100%
+      );
   }
   .hero-inner {
     display: flex;

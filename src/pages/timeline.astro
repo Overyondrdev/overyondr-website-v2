@@ -16,8 +16,8 @@ import { milestones } from '../data/timeline';
           Timeline
         </h1>
         <p class="lead">
-          Our relationship with technology is constantly evolving. As we push towards the future, looking back
-          at the past shows us how to build a better way forward.
+          Our relationship with technology keeps changing. Looking back at how we got here shows us what’s
+          worth giving back.
         </p>
         <a href="#timeline" class="link-arrow">
           Scroll <Icon name="arrow-right" />
@@ -85,10 +85,9 @@ import { milestones } from '../data/timeline';
         The Future Is Phone-Free
       </h2>
       <p>
-        Our goal is to build a world where more space exists to just be. No notifications. No missed calls.
-        Just presence in the moment. We aim to help people build healthier habits with their devices and
-        create experiences where the magic of authenticity comes alive. In a world ruled by technology, we
-        seek to bring back the human experience.
+        Our purpose is to help people flourish in the digital age. We believe technology should serve human
+        connection, not compete with it. So we create spaces where there’s room to just be: no notifications,
+        no screens between people, just the moment and the people in it.
       </p>
     </div>
   </section>
@@ -102,14 +101,12 @@ import { milestones } from '../data/timeline';
         Moving Ahead With Intention
       </h2>
       <p>
-        Today, more than ever, there’s a growing desire to escape from the digital noise. With technology
-        taking over almost every aspect of our lives, phone-free spaces feel like a much-needed breath of
-        fresh air.
+        We’re not taking something away. We’re giving something back: attention, presence, privacy and each
+        other.
       </p>
       <p>
-        At Yondr, our goal is to create a future where we can get back to the things that truly matter.
-        Because there’s something spectacular that can only be found when we put down the screens and
-        experience the world with our own eyes. Off we go.
+        There’s something no digital tool can recreate: being there, in person, with everyone else. When
+        people step into a phone-free space, it’s more alive, and it sticks with them. Off we go.
       </p>
       <a href="/about" class="btn">
         Discover Yondr <Icon name="arrow-right" class="btn-icon" />
@@ -201,7 +198,7 @@ import { milestones } from '../data/timeline';
   }
   .tl-track {
     list-style: none;
-    padding: 0 var(--gutter);
+    padding: 0 var(--gutter-end) 0 var(--gutter);
     display: grid;
     gap: 3rem;
   }
@@ -279,7 +276,8 @@ import { milestones } from '../data/timeline';
       align-items: center;
       gap: clamp(2rem, 4vw, 4rem);
       width: max-content;
-      padding-inline: max(var(--gutter), (100vw - var(--max)) / 2);
+      padding-inline: max(var(--gutter), (100vw - var(--max)) / 2)
+        max(var(--gutter-end), (100vw - var(--max)) / 2);
       will-change: transform;
     }
     .tl:not(.is-pinned) .tl-sticky {
@@ -298,7 +296,7 @@ import { milestones } from '../data/timeline';
       display: block;
       position: absolute;
       left: max(var(--gutter), (100vw - var(--max)) / 2);
-      right: max(var(--gutter), (100vw - var(--max)) / 2);
+      right: max(var(--gutter-end), (100vw - var(--max)) / 2);
       bottom: 3rem;
       height: 2px;
       background: rgb(241 243 234 / 0.15);
@@ -347,7 +345,7 @@ import { milestones } from '../data/timeline';
   }
   .future-copy {
     align-self: center;
-    padding: var(--section) var(--gutter);
+    padding: var(--section) var(--gutter-end) var(--section) var(--gutter);
     max-width: 38rem;
   }
   .intention {
