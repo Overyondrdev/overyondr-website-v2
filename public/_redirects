@@ -19,6 +19,8 @@
 /contact                    /get-started                 301
 /privacypolicy              /privacy                     301
 /termsandconditions         /terms                       301
+# Search Console and the old robots.txt point at /sitemap.xml; Astro writes /sitemap-index.xml
+/sitemap.xml                /sitemap-index.xml           301
 
 # Company and product pages
 /yondr-global               /international               301
