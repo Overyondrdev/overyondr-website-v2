@@ -26,6 +26,7 @@ const article = {
   datePublished: post.data.date.toISOString(),
   url,
   publisher: { '@type': 'Organization', name: 'Yondr' },
+  ...(post.data.author ? { author: { '@type': 'Person', name: post.data.author } } : {}),
 };
 ---
 
@@ -58,6 +59,7 @@ const article = {
       <p class="ph-meta">
         <span class="ph-cat">{post.data.category}</span>
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {post.data.author && <span>By {post.data.author}</span>}
         <span>
           <Icon name="clock" size={16} /> {mins} min read
         </span>
