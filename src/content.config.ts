@@ -53,6 +53,18 @@ const pages = defineCollection({
     hero: z.string().optional(),
     heroAlt: z.string().optional(),
     cta: z.object({ label: z.string(), href: z.string() }).optional(),
+    // Videos shown after the text: a self-hosted file in public/videos (src, with a poster from
+    // src/assets/images) or a YouTube/Vimeo link (url, click-to-load).
+    videos: z
+      .array(
+        z.object({
+          title: z.string(),
+          src: z.string().optional(),
+          poster: z.string().optional(),
+          url: z.string().optional(),
+        }),
+      )
+      .optional(),
   }),
 });
 

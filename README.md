@@ -94,7 +94,13 @@ sign-in on v2.overyondrdev.com while `PUBLIC_HOSTS` is empty.
       kits, case studies) are self-hosted in `public/s/` at the same paths, copied from V1. Yondr's own documents;
       keep each file under the 25 MiB Workers asset limit.
 - [x] **Favicons**: `/favicon.ico` (16/32/48 px) and `/apple-touch-icon.png` (180 px), rendered from `favicon.svg`.
-- [ ] **Old URLs**: a 301 or a V2 page for every indexed or linked old URL (P1/P2 in the audit).
+- [x] **Old URLs (P1/P2)**: every indexed or linked old URL has a 301 in `public/_redirects` or a V2 page. Customer
+      resource pages are kept at their old URLs as content pages (`src/content/pages`): `/school-resources`,
+      `/all-day-take-home`, `/building-entrance`, `/homeroom`, `/posters`, `/dataonepager`, `/court-resources`,
+      `/event-resources`, `/events-resources/*`, `/faq-1`, `/guest-experience`, `/lausd-183749`, `/parent-survey`.
+      Videos for them are in `public/videos/`. `scripts/quality/legacy-urls.txt` now includes the live sitemap.
+- [ ] **Campaign landers and drafts (P3/P4)**: `npm run quality:redirects` lists them; redirect once marketing confirms
+      which ads and emails still point at them.
 - [x] **New blog posts**: the 8 posts published on Squarespace after the V1 snapshot (20 to 26 November 2026) are in
       `src/content/blog`, same URLs, titles, dates, bylines (new optional `author` field) and text; hero images
       downloaded into `src/assets/blog`. Re-check the live sitemap for newer posts just before cutover.
