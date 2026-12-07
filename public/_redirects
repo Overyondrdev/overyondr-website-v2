@@ -43,3 +43,35 @@
 /blog/phone-free-legislation/newyork        /school-phone-bans/new-york         301
 /blog/phone-free-legislation/newyorkcity    /school-phone-bans/new-york-city    301
 /blog/phone-free-legislation/*              /school-phone-bans/:splat           301
+
+# Old Squarespace redirects (carried over in V1's public/_redirects; 301 here, the final V2 target directly)
+/home                       /home-tray                   301
+/cart                       /home-tray                   301
+/phonefree-spaces           /find-your-space             301
+/schools                    /spaces/education/schools    301
+/event-resources-1          /event-resources             301
+/school-resources-1         /school-resources            301
+/state-pages                /school-phone-bans           301
+
+# Indexed old pages whose content V2 already covers
+/arkansas                   /school-phone-bans/arkansas      301
+/california                 /school-phone-bans/california    301
+/ohio                       /school-phone-bans/ohio          301
+/texas                      /school-phone-bans/texas         301
+/newyork                    /school-phone-bans/new-york      301
+/pennsylvania               /funding                         301
+/hackersjack                /blog/phone-free-schools-hackersjack-partnership    301
+/home-1                     /                                301
+/phone-free-schools-report  /blog/school-survey-results      301
+/student-pouch-artwork      /student-art-program             301
+/student-work-program       /student-art-program             301
+/phone-free-schools-education  /spaces/education/schools     301
+/search                     /blog                            301
+
+# Events gallery (Elfsight on the old site): live events page until the owner decides (port, keep or drop)
+/events-gallery             /spaces/live-events          301
+/events-gallery/*           /spaces/live-events          301
+
+# Old blog tag and category pages
+/blog/tag/*                 /blog                        301
+/blog/category/*            /blog                        301
