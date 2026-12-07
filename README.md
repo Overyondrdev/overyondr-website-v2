@@ -85,6 +85,21 @@ Photography was taken from the prototype file.
 - **FAQ:** questions marked "Additional questions from the V3 prototype" in `src/data/faq.ts` have new answers to review.
 - **Process steps / benefit captions** where the prototype had lorem ipsum (in `src/data/spaces.ts`) are new copy.
 
+### Before launch: cutover preparation
+
+From the cutover readiness audit (December 2026). These are safe to do before the flip: everything stays behind the
+sign-in on v2.overyondrdev.com while `PUBLIC_HOSTS` is empty.
+
+- [x] **`/s/` downloads**: the 46 files the old site served from `/s/<name>` (court signs, LAUSD packs, posters, venue
+      kits, case studies) are self-hosted in `public/s/` at the same paths, copied from V1. Yondr's own documents;
+      keep each file under the 25 MiB Workers asset limit.
+- [x] **Favicons**: `/favicon.ico` (16/32/48 px) and `/apple-touch-icon.png` (180 px), rendered from `favicon.svg`.
+- [ ] **Old URLs**: a 301 or a V2 page for every indexed or linked old URL (P1/P2 in the audit).
+- [ ] **New blog posts** published on Squarespace after the V1 snapshot.
+- [ ] **Worker**: `/sitemap.xml`, RSS, tag and category URLs, 301 for trailing slashes, HSTS and CSP, apex to www,
+      production `robots.txt`.
+- Owner decisions, not code: DNS move, where forms go, analytics and consent, campaign landers, events gallery.
+
 ## Layout check
 
 `npm run check:layout` (after `npm run build`) applies the platform's layout rules (handbook 13, "Previews, text and
