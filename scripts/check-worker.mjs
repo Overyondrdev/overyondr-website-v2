@@ -275,7 +275,8 @@ async function browserPass(port) {
     const page = await context.newPage();
     const console_ = [];
     page.on('console', (m) => /Content.Security.Policy/i.test(m.text()) && console_.push(m.text()));
-    await page.goto(`https://www.overyondr.com${path}`, { waitUntil: 'load' });
+    await page.goto(`https://www.overyondr.com${path}`, { waitUntil: 'load', timeout: 30000 });
+    if (process.env.CHECK_WORKER_VERBOSE) console.log('  ' + path);
     // Click-to-load videos create their player iframe on click: check frame-src too.
     const play = page.locator('button.ve-play').first();
     if (await play.count()) await play.click().catch(() => {});
