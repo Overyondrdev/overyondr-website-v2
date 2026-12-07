@@ -48,11 +48,16 @@ so the Worker here is the only thing keeping V2 private:
 1. Sign-in (above).
 2. `public/_redirects` and `public/_headers`: Cloudflare doesn't apply these files to responses a Worker returns, so
    the Worker imports them as text and applies them itself (exact paths and trailing `*`/`:splat` for redirects;
-   `*` and `:placeholder` patterns for headers; no `!` detach). Trailing slashes (`/about/` → `/about`) and the 404
-   page come from the ASSETS binding (`html_handling`, `not_found_handling`).
+   `*` and `:placeholder` patterns for headers; no `!` detach). Trailing slashes (`/about/` → `/about`) are a 301
+   from the Worker; the 404 page comes from the ASSETS binding (`not_found_handling`). `/blog?format=rss` serves the
+   feed (`/rss.xml`).
 3. On `*.overyondrdev.com` (and localhost): `X-Robots-Tag: noindex` on every response, and the feedback widget
    `<script src="https://feedback.overyondrdev.com/widget.js" data-project="v2" data-toolbar="website" defer></script>` before `</body>` on
    HTML pages. Never on overyondr.com.
+4. Production hosts, only once they are in `PUBLIC_HOSTS`: overyondr.com → www 301, HSTS, a CSP with a per-request
+   nonce on inline scripts (`csp()`; add the hosts of any analytics or form service there), and the production
+   `robots.txt` from `worker/robots.js` (`BLOCK_AI_CRAWLERS` is the owner's switch). After any Worker change run
+   `npm run build && npm run check:worker -- --browser` (README "Sign-in and the Worker").
 
 ## How to ship a change
 

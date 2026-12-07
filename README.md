@@ -102,8 +102,11 @@ sign-in on v2.overyondrdev.com while `PUBLIC_HOSTS` is empty.
 - [ ] **Campaign landers and drafts (P3/P4)**: `npm run quality:redirects` lists them; redirect once marketing confirms
       which ads and emails still point at them.
 - [ ] **New blog posts** published on Squarespace after the V1 snapshot.
-- [ ] **Worker**: `/sitemap.xml`, RSS, tag and category URLs, 301 for trailing slashes, HSTS and CSP, apex to www,
-      production `robots.txt`.
+- [x] **Worker** (see "Sign-in and the Worker"): `/sitemap.xml` 301 to `/sitemap-index.xml`; RSS at `/rss.xml` and
+      the old `/blog?format=rss`; 301 for trailing slashes; and, only once a production host is in `PUBLIC_HOSTS`:
+      overyondr.com 301 to www, HSTS, CSP and the production `robots.txt`. `npm run check:worker` proves both states.
+- [ ] **Owner switch, AI crawlers**: `BLOCK_AI_CRAWLERS` in `worker/robots.js` (default `false` mirrors the live
+      robots.txt, which names ~30 AI crawlers but gives them the same rules as everyone, so they are not blocked).
 - Owner decisions, not code: DNS move, where forms go, analytics and consent, campaign landers, events gallery.
 
 ## Layout check
@@ -154,6 +157,24 @@ if it drifts.
 The Worker also applies `public/_redirects` and `public/_headers` (Cloudflare doesn't apply them to Worker
 responses), and on the dev domain adds `X-Robots-Tag: noindex` and the team feedback widget
 (`https://feedback.overyondrdev.com/widget.js`, `data-project="v2"`, `data-toolbar="website"` for the V1/V2 preview toolbar and tour).
+
+On every host, after the sign-in check: a trailing slash is a 301 (`/about/` → `/about`), and the old Squarespace
+feed URL `/blog?format=rss` serves the RSS feed (`/rss.xml`, built by `src/pages/rss.xml.ts`).
+
+**Production hosts** (`www.overyondr.com`, `overyondr.com`): none of this runs until they are in `PUBLIC_HOSTS`
+(the cutover). Then `overyondr.com/<path>` is a 301 to `https://www.overyondr.com/<path>`; responses get
+`Strict-Transport-Security: max-age=31536000` (no `includeSubDomains`: other overyondr.com subdomains are not ours to
+force) and a `Content-Security-Policy` (`csp()` in `worker/index.js`; inline scripts get a per-request nonce, set by
+the Worker); and `/robots.txt` comes from `worker/robots.js` instead of `public/robots.txt`. **Adding analytics, a
+consent tool or a form service at cutover means adding their hosts to `csp()`** (or set `CSP_MODE = 'report-only'`
+while trying them). Dev hosts keep `public/robots.txt`, `noindex` and the widget, and are never public.
+
+`npm run check:worker` (after `npm run build`) runs the Worker twice under `wrangler dev` with Host headers: as
+committed (every host needs the sign-in) and a scratch copy in `.wrangler/check/` with `PUBLIC_HOSTS` set to the
+production hosts (www 200 with no `noindex`, no widget, HSTS and CSP; apex 301; v2.overyondrdev.com still 302 to the
+sign-in; redirects, sitemap, RSS, robots, a download, the 404 page). `-- --browser` also loads every built page in
+Chromium as www.overyondr.com and fails on any CSP violation (`--report-only` to try a policy change first). Run it
+after any Worker or CSP change.
 
 To try it locally: put `DEV_EMAIL="someone@overyondr.com"` in `.dev.vars` (git-ignored; honoured on localhost only),
 then `npm run build && npm run preview`. Without `.dev.vars` you get the redirect to the sign-in page.
