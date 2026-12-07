@@ -1,5 +1,6 @@
-# Every URL of the old overyondr.com (Squarespace) site, as migrated into overyondr-website-v1 src/v1/pages
-# (snapshot 2026-11-27). scripts/quality/redirects.mjs reports which of these have no V2 page or redirect.
+# Every URL of the old overyondr.com (Squarespace) site: the pages migrated into overyondr-website-v1 src/v1/pages
+# (snapshot 2026-11-27), the live sitemap.xml (refreshed 2026-12-07) and the old site's own redirects.
+# scripts/quality/redirects.mjs reports which of these have no V2 page or redirect.
 /
 /about
 /all-day-take-home
@@ -14,10 +15,13 @@
 /blog-sandbox/phone-free-policies
 /blog/are-students-safer-without-cell-phones
 /blog/banksy-phone-free-exhibit-glasgow
+/blog/best-cell-signal-blocking-pouches-for-students-2026
+/blog/best-companies-for-school-phone-bans-2026
 /blog/best-faraday-phone-pouches-for-schools-buyers-guide
 /blog/best-phone-free-solutions-for-comedy-shows
 /blog/best-phone-free-solutions-for-concerts-2026
 /blog/best-phone-free-solutions-for-k-12-schools
+/blog/best-phone-free-solutions-for-weddings-and-private-events-2026
 /blog/best-phone-pouches-that-block-wi-fi-and-cellular-signals
 /blog/best-signal-blocking-phone-pouches-for-schools-2026
 /blog/billboard-article-1025
@@ -25,6 +29,7 @@
 /blog/congress-phone-free-schools
 /blog/digital-distractions-the-case-for-phone-free-schools
 /blog/digital-overload-in-schools
+/blog/full-service-vs-pouch-only-what-schools-are-actually-buying
 /blog/how-phone-free-events-work-concerts-comedy-weddings-and-launches
 /blog/how-tamper-evidence-works-in-school-phone-pouches
 /blog/key-themes-from-aasa-2025
@@ -32,6 +37,7 @@
 /blog/mtss-student-success
 /blog/nber-research-yondr-phone-free-schools-outcomes
 /blog/partner-why-collective
+/blog/phone-free-concerts-locking-pouches-vs-bag-checks-and-phone-bans
 /blog/phone-free-legislation
 /blog/phone-free-legislation/alabama
 /blog/phone-free-legislation/california
@@ -58,17 +64,21 @@
 /blog/the-1-thing-teachers-want-to-transform
 /blog/the-history-of-phones-in-schools
 /blog/what-yondr-costs-in-2026-purchase-pricing-vs-the-old-subscription
+/blog/why-artists-go-phone-free-what-performers-and-audiences-report
 /blog/yondr-escuelas-subttulos-en-espaol
 /blog/yondr-founder-prof-g-podcast
 /blog/yondr-named-to-times-list-of-the-best-inventions-of-2024
 /blog/yondr-phone-free-program-vs-off-and-away-policy-what-the-research-shows
 /blog/yondr-vs-generation-faraday-for-schools
 /blog/yondr-vs-lightspeed-classroom-program-vs-app-for-school-phone-policy
+/blog/yondr-vs-nukase-phone-free-program-vs-lockable-case
+/blog/yondr-vs-the-commons-phone-pouches-vs-phone-blocking-apps
 /building-entrance
 /calendar-1
 /california
 /california-1
 /camps-youth-programs
+/cart
 /classroom-solution
 /contact
 /contact-2
@@ -80,6 +90,7 @@
 /court-resources
 /dataonepager
 /event-resources
+/event-resources-1
 /event-rsvp-sand
 /events-gallery
 /events-gallery/ado-united-center
@@ -109,6 +120,7 @@
 /hackersjack
 /handheld-magnet
 /harvard-study
+/home
 /home-1
 /home-tray
 /home-tray-referral
@@ -153,6 +165,7 @@
 /phone-free-universities
 /phone-free-workplace
 /phone-locking-pouch
+/phonefree-spaces
 /placeholder
 /posters
 /pouch-rack
@@ -164,7 +177,10 @@
 /roi-1
 /roi-2026
 /school-resources
+/school-resources-1
+/schools
 /search
+/state-pages
 /storage-hamper
 /storage-tote
 /student-art-program
