@@ -7,13 +7,28 @@
 //   2. Redirects and headers from public/_redirects and public/_headers. Cloudflare does not apply those files to
 //      responses that a Worker returns, so they are applied here (same rules, same file format).
 //   3. On the dev domain only: the feedback widget script and an X-Robots-Tag: noindex header.
+//   4. On the production hosts, once they are in PUBLIC_HOSTS (nothing before the cutover): overyondr.com -> www 301,
+//      HSTS and a Content-Security-Policy, and the production robots.txt (./robots.js).
+//   Everywhere, after the sign-in check: a 301 for trailing slashes (/about/ -> /about) and the old blog feed URL
+//   /blog?format=rss served from /rss.xml.
 import { yondrUser, loginUrl } from './yondr-session.js';
+import { productionRobots } from './robots.js';
 import redirectsText from '../public/_redirects';
 import headersText from '../public/_headers';
 
 // Hosts that are public (no sign-in). Empty until the overyondr.com cutover, after sign-off. Everything else,
 // including any host added by mistake, needs a Yondr sign-in.
 const PUBLIC_HOSTS = new Set([]);
+
+// The production site. The apex redirects to www (as Squarespace did) and both get HSTS and the CSP below, but only
+// while they are in PUBLIC_HOSTS, so none of this does anything before the cutover.
+const CANONICAL_HOST = 'www.overyondr.com';
+const APEX_HOST = 'overyondr.com';
+// No includeSubDomains: other overyondr.com subdomains (email tracking links, vendors) are not ours to force to HTTPS.
+const HSTS = 'max-age=31536000';
+// 'enforce' sends Content-Security-Policy; 'report-only' sends Content-Security-Policy-Report-Only (violations show
+// in the browser console only). Analytics or form services added at cutover need their hosts added in csp().
+const CSP_MODE = 'enforce';
 
 // The dev domain (and local `wrangler dev`): noindex, plus the feedback widget.
 const DEV_HOST = /(^|\.)overyondrdev\.com$|^(localhost|127\.0\.0\.1)$/;
@@ -81,6 +96,46 @@ function applyHeaders(res, url) {
   }
 }
 
+// ---------------------------------------------------------------- production headers
+// What V2 loads (December 2026): its own files; inline style attributes and <style> blocks from Astro; inline
+// <script>s, which the Worker gives a per-request nonce (they are all part of the build); YouTube posters
+// (i.ytimg.com) and the click-to-load YouTube (nocookie) and Vimeo players.
+function csp(nonce) {
+  return [
+    "default-src 'self'",
+    `script-src 'self' 'nonce-${nonce}'`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: https://i.ytimg.com",
+    "font-src 'self'",
+    "media-src 'self'",
+    "connect-src 'self'",
+    'frame-src https://www.youtube-nocookie.com https://player.vimeo.com',
+    "form-action 'self'",
+    "frame-ancestors 'self'",
+    "base-uri 'self'",
+    "object-src 'none'",
+  ].join('; ');
+}
+
+function productionResponse(res) {
+  res.headers.set('Strict-Transport-Security', HSTS);
+  if (!(res.headers.get('content-type') || '').includes('text/html')) return res;
+  const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
+  const name = CSP_MODE === 'enforce' ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only';
+  res.headers.set(name, csp(nonce));
+  return new HTMLRewriter()
+    .on('script:not([src])', {
+      element(el) {
+        el.setAttribute('nonce', nonce);
+      },
+    })
+    .transform(res);
+}
+
+function movedTo(location) {
+  return new Response(null, { status: 301, headers: { location } });
+}
+
 // ---------------------------------------------------------------- sign-in
 async function currentUser(request, env, url) {
   // DEV_EMAIL is set only in a local .dev.vars file and only honoured on localhost, never on a deployed host.
@@ -105,16 +160,38 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const dev = DEV_HOST.test(url.hostname);
+    const isPublic = PUBLIC_HOSTS.has(url.hostname);
 
-    if (!PUBLIC_HOSTS.has(url.hostname) && !(await currentUser(request, env, url)))
-      return signInRequired(request);
+    if (!isPublic && !(await currentUser(request, env, url))) return signInRequired(request);
 
-    const hop = findRedirect(url);
-    let res = hop ? redirectTo(hop, url) : await env.ASSETS.fetch(request);
-    // html_handling (trailing slashes) and not_found_handling (404 page) are applied by the ASSETS binding.
+    // overyondr.com/<path> -> https://www.overyondr.com/<path> (only once the apex is public).
+    if (isPublic && url.hostname === APEX_HOST)
+      return movedTo(`https://${CANONICAL_HOST}${url.pathname}${url.search}`);
+
+    // /about/ -> /about as a 301 (the ASSETS binding would answer 307). Leading slashes are collapsed too, so the
+    // Location is always a path on this host (never //other.host).
+    if (url.pathname.length > 1 && url.pathname.endsWith('/'))
+      return movedTo('/' + url.pathname.replace(/^\/+|\/+$/g, '') + url.search);
+
+    const feed =
+      url.pathname === '/rss.xml' || (url.pathname === '/blog' && url.searchParams.get('format') === 'rss');
+    let res;
+    if (isPublic && !dev && url.pathname === '/robots.txt') {
+      res = new Response(productionRobots(`https://${CANONICAL_HOST}`), {
+        headers: { 'content-type': 'text/plain; charset=utf-8' },
+      });
+    } else if (feed) {
+      // /rss.xml, and the old Squarespace feed URL /blog?format=rss.
+      res = await env.ASSETS.fetch(new Request(new URL('/rss.xml', url), request));
+    } else {
+      const hop = findRedirect(url);
+      res = hop ? redirectTo(hop, url) : await env.ASSETS.fetch(request);
+    }
+    // not_found_handling (404 page) is applied by the ASSETS binding.
     res = new Response(res.body, res);
     applyHeaders(res, url);
-    if (!dev) return res;
+    if (feed && res.ok) res.headers.set('content-type', 'application/rss+xml; charset=utf-8');
+    if (!dev) return isPublic ? productionResponse(res) : res;
 
     res.headers.set('X-Robots-Tag', 'noindex');
     if (!(res.headers.get('content-type') || '').includes('text/html')) return res;
