@@ -101,7 +101,9 @@ sign-in on v2.overyondrdev.com while `PUBLIC_HOSTS` is empty.
       Videos for them are in `public/videos/`. `scripts/quality/legacy-urls.txt` now includes the live sitemap.
 - [ ] **Campaign landers and drafts (P3/P4)**: `npm run quality:redirects` lists them; redirect once marketing confirms
       which ads and emails still point at them.
-- [ ] **New blog posts** published on Squarespace after the V1 snapshot.
+- [x] **New blog posts**: the 8 posts published on Squarespace after the V1 snapshot (20 to 26 November 2026) are in
+      `src/content/blog`, same URLs, titles, dates, bylines (new optional `author` field) and text; hero images
+      downloaded into `src/assets/blog`. Re-check the live sitemap for newer posts just before cutover.
 - [x] **Worker** (see "Sign-in and the Worker"): `/sitemap.xml` 301 to `/sitemap-index.xml`; RSS at `/rss.xml` and
       the old `/blog?format=rss`; 301 for trailing slashes; and, only once a production host is in `PUBLIC_HOSTS`:
       overyondr.com 301 to www, HSTS, CSP and the production `robots.txt`. `npm run check:worker` proves both states.
