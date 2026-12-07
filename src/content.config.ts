@@ -10,6 +10,8 @@ const blog = defineCollection({
       title: z.string(),
       description: z.string(),
       date: z.coerce.date(),
+      // Byline as on the old site (optional; shown next to the date).
+      author: z.string().optional(),
       category: z.enum(['Schools', 'Live Events', 'Work', 'Research', 'News']),
       image: image(),
       imageAlt: z.string(),

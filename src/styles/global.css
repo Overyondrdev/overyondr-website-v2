@@ -336,6 +336,8 @@ h4 {
 .prose a {
   text-decoration-color: var(--lime-600);
   text-decoration-thickness: 2px;
+  /* Long URLs (reference lists) wrap instead of widening the page. */
+  overflow-wrap: anywhere;
 }
 .prose blockquote {
   border-left: 4px solid var(--lime);
