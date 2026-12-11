@@ -9,10 +9,15 @@
 //   3. On the dev domain only: the feedback widget script and an X-Robots-Tag: noindex header.
 //   4. On the production hosts, once they are in PUBLIC_HOSTS (nothing before the cutover): overyondr.com -> www 301,
 //      HSTS and a Content-Security-Policy, and the production robots.txt (./robots.js).
+//   After the sign-in check: the brand fonts at /fonts/* (Exposure and Milling, 205TF) from the private R2 bucket
+//      (binding YONDR_FONTS) with ./yondr-fonts.js, an unchanged copy of overyondr-website-v1 scripts/shared/fonts.js,
+//      only to a signed-in person, on every host: a public host (once there is one) gets no fonts for a signed-out
+//      visitor (owner's decision, 11 Dec 2026: internal use only; handbook 13 "Brand type").
 //   Everywhere, after the sign-in check: a 301 for trailing slashes (/about/ -> /about) and the old blog feed URL
 //   /blog?format=rss served from /rss.xml.
 import { yondrUser, loginUrl } from './yondr-session.js';
 import { productionRobots } from './robots.js';
+import { serveFont } from './yondr-fonts.js';
 import redirectsText from '../public/_redirects';
 import headersText from '../public/_headers';
 
@@ -162,7 +167,18 @@ export default {
     const dev = DEV_HOST.test(url.hostname);
     const isPublic = PUBLIC_HOSTS.has(url.hostname);
 
-    if (!isPublic && !(await currentUser(request, env, url))) return signInRequired(request);
+    const user = await currentUser(request, env, url);
+    if (!isPublic && !user) return signInRequired(request);
+
+    // The brand fonts: signed in only, never to a signed-out visitor of a public host. Anything else is a 404.
+    if (url.pathname.startsWith('/fonts/')) {
+      const font = await serveFont(request, env, { signedIn: !!user });
+      if (font) return font;
+      return new Response('Not found', {
+        status: 404,
+        headers: { 'content-type': 'text/plain; charset=utf-8', 'x-robots-tag': 'noindex' },
+      });
+    }
 
     // overyondr.com/<path> -> https://www.overyondr.com/<path> (only once the apex is public).
     if (isPublic && url.hostname === APEX_HOST)

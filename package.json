@@ -11,13 +11,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
-    "postbuild": "node scripts/check-no-squarespace-cdn.mjs",
+    "postbuild": "node scripts/check-no-squarespace-cdn.mjs && node scripts/check-licensed-fonts.mjs",
     "preview": "wrangler dev",
     "check": "astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:secrets": "node scripts/secret-scan.mjs",
-    "check:links": "linkinator dist --recurse --clean-urls --skip \"^(mailto:|tel:|https?://(?!(localhost|127\\\\.0\\\\.0\\\\.1)[:/]))\"",
+    "check:links": "linkinator dist --recurse --clean-urls --skip \"^(mailto:|tel:|https?://(?!(localhost|127\\\\.0\\\\.0\\\\.1)[:/]))\" --skip \"/fonts/205tf-\"",
     "screenshots": "node scripts/walkthrough.mjs",
     "check:layout": "node scripts/check-layout.mjs",
     "check:worker": "node scripts/check-worker.mjs",
@@ -30,8 +30,6 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
-    "@fontsource-variable/fraunces": "^5.3.0",
-    "@fontsource-variable/instrument-sans": "^5.3.0",
     "astro": "^7.4.13"
   },
   "devDependencies": {

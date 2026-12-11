@@ -89,6 +89,9 @@ identical in `autofix.yml` and `autofix-guard.yml`.
 
 - Every page uses `Base.astro` with a `title` and `description`. Every image has `alt` text (`alt=""` if decorative).
 - Use the tokens and surfaces in `src/styles/global.css`; don't hard-code new colours or font sizes.
+- Brand type (Exposure + Milling) only through the tokens; `public/yondr-type.css` and `worker/yondr-fonts.js` are
+  unchanged copies of V1's `scripts/shared/` files (CI compares). Never commit a 205TF font file (the build fails).
+  The Worker serves `/fonts/*` to signed-in people only, never to a signed-out visitor of a public host.
 - Images go in `src/assets/images` and are rendered with `<Img>`. Never load from `images.squarespace-cdn.com`
   or `static1.squarespace.com` (the build fails).
 - Scoped component styles don't reach child components; use `:global()` for markup rendered by `<Img>` etc.
