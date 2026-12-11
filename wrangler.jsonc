@@ -15,6 +15,10 @@
   // The Worker imports public/_redirects and public/_headers as text and applies them itself.
   "rules": [{ "type": "Text", "globs": ["**/_redirects", "**/_headers"], "fallthrough": true }],
   "observability": { "enabled": true },
+  // The Yondr brand fonts (Exposure and Milling, 205TF): the shared private bucket, read only, served by the Worker to
+  // signed-in people only, never to a signed-out visitor of a public host (worker/yondr-fonts.js; V1 handbook 13
+  // "Brand type"). Never write or delete in it.
+  "r2_buckets": [{ "binding": "YONDR_FONTS", "bucket_name": "yondr-v1-licensed-fonts" }],
   "vars": {
     // Yondr Google sign-in (auth.overyondrdev.com): public key of the shared session cookie. Safe to commit.
     // Same values as every other overyondrdev.com site (see docs/PLATFORM.md in overyondr-website-v1).

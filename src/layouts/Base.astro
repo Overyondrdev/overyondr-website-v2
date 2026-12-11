@@ -54,6 +54,22 @@ const orgSchema = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Yondr blog" href="/rss.xml" />
+    <!-- Brand type (V1 handbook 13): the Worker serves /fonts/* to signed-in people only; loaded before the site CSS. -->
+    <link
+      rel="preload"
+      href="/fonts/205tf-milling-triplex1mm-98ffbd27.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/205tf-exposure-20-61ae5f52.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/yondr-type.css" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />

@@ -33,6 +33,7 @@ jobs:
         run: |
           node --check worker/index.js
           node --check worker/yondr-session.js
+          node --check worker/yondr-fonts.js
           npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker"
       # worker/yondr-session.js must stay identical to the sign-in's source of truth (docs/PLATFORM.md in v1).
       - name: Session check matches overyondr-website-v1/auth/src/session.js
@@ -40,6 +41,21 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/Overyondrdev/overyondr-website-v1/main/auth/src/session.js -o "$RUNNER_TEMP/session.js"
           cmp "$RUNNER_TEMP/session.js" worker/yondr-session.js || {
             echo "::error file=worker/yondr-session.js::Differs from overyondr-website-v1 auth/src/session.js. Copy it over unchanged."
+            exit 1
+          }
+      # The brand type (worker/yondr-fonts.js, public/yondr-type.css) must stay identical to overyondr-website-v1
+      # scripts/shared (V1 handbook 13 "Brand type").
+      - name: Brand type matches overyondr-website-v1/scripts/shared
+        run: |
+          base=https://raw.githubusercontent.com/Overyondrdev/overyondr-website-v1/main/scripts/shared
+          curl -fsSL "$base/fonts.js" -o "$RUNNER_TEMP/fonts.js"
+          curl -fsSL "$base/yondr-type.css" -o "$RUNNER_TEMP/yondr-type.css"
+          cmp "$RUNNER_TEMP/fonts.js" worker/yondr-fonts.js || {
+            echo "::error file=worker/yondr-fonts.js::Differs from overyondr-website-v1 scripts/shared/fonts.js. Copy it over unchanged."
+            exit 1
+          }
+          cmp "$RUNNER_TEMP/yondr-type.css" public/yondr-type.css || {
+            echo "::error file=public/yondr-type.css::Differs from overyondr-website-v1 scripts/shared/yondr-type.css. Copy it over unchanged."
             exit 1
           }
 

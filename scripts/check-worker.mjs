@@ -9,7 +9,10 @@
 // Worker 1 is worker/index.js exactly as committed (PUBLIC_HOSTS empty: every host needs the sign-in).
 // Worker 2 is a scratch copy in .wrangler/check/ (git-ignored) with PUBLIC_HOSTS set to the production hosts, i.e.
 // the flipped state. Nothing is deployed, and the copy is never committed.
-import { spawn } from 'node:child_process';
+// The brand fonts (/fonts/*, worker/yondr-fonts.js): signed out they get the sign-in redirect (private hosts) or a 404
+// (public hosts after the flip); signed in (localhost with a scratch DEV_EMAIL on Worker 2), a stand-in file put in
+// its local bucket (a few bytes, not a font) comes back as font/woff2, same-origin only, privately cached.
+import { execFileSync, spawn } from 'node:child_process';
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
 import { request as httpRequest } from 'node:http';
 import { join } from 'node:path';
@@ -32,6 +35,7 @@ const relink = (js) =>
   js
     .replace("'./yondr-session.js'", "'../../worker/yondr-session.js'")
     .replace("'./robots.js'", "'../../worker/robots.js'")
+    .replace("'./yondr-fonts.js'", "'../../worker/yondr-fonts.js'")
     .replace(/'\.\.\/public\//g, "'../../public/");
 if (!/const PUBLIC_HOSTS = new Set\(\[\]\);/.test(source))
   throw new Error('worker/index.js: PUBLIC_HOSTS is not the empty set this check expects');
@@ -57,8 +61,30 @@ for (const name of ['as-committed', 'flipped']) {
     rules: [{ type: 'Text', globs: ['**/_redirects', '**/_headers'], fallthrough: true }],
   };
   delete config.routes; // no custom domain: the Host header of each request is used as-is
+  // Worker 2 only: a fictional DEV_EMAIL, honoured on localhost only, for the signed-in font check.
+  if (name === 'flipped') config.vars = { ...config.vars, DEV_EMAIL: 'you@overyondr.com' };
   await writeFile(join(DIR, `${name}.json`), JSON.stringify(config, null, 2));
 }
+const FONT = '/fonts/205tf-exposure-20-61ae5f52.woff2';
+await writeFile(join(DIR, 'stand-in.bin'), 'not a font');
+execFileSync(
+  'npx',
+  [
+    'wrangler',
+    'r2',
+    'object',
+    'put',
+    `yondr-v1-licensed-fonts${FONT}`,
+    '--local',
+    '--config',
+    join(DIR, 'flipped.json'),
+    '--persist-to',
+    join(DIR, 'state-flipped'),
+    '--file',
+    join(DIR, 'stand-in.bin'),
+  ],
+  { cwd: ROOT, stdio: 'ignore' },
+);
 
 function startWorker(name, port) {
   const child = spawn(
@@ -74,6 +100,8 @@ function startWorker(name, port) {
       '127.0.0.1',
       '--inspector-port',
       String(port + 100),
+      '--persist-to',
+      join(DIR, `state-${name}`),
     ],
     { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] },
   );
@@ -128,14 +156,16 @@ const WIDGET = 'feedback.overyondrdev.com/widget.js';
 const signIn = (r) => (r.status === 302 && LOGIN.test(r.headers.location) ? true : 'expected 302 to sign-in');
 const moved = (to) => (r) => (r.status === 301 && r.headers.location === to ? true : `expected 301 to ${to}`);
 
-const committed = startWorker('as-committed', 8801);
-const flippedW = startWorker('flipped', 8802);
+// CHECK_WORKER_PORT moves both Workers (port and port + 1) when 8801/8802 are taken on this machine.
+const PORT = Number(process.env.CHECK_WORKER_PORT) || 8801;
+const committed = startWorker('as-committed', PORT);
+const flippedW = startWorker('flipped', PORT + 1);
 try {
   await Promise.all([ready(committed), ready(flippedW)]);
 
   // As committed: every host is private, whatever the path.
   for (const host of ['www.overyondr.com', 'overyondr.com', 'v2.overyondrdev.com', 'example.com'])
-    for (const path of ['/', '/about/', '/robots.txt', '/blog?format=rss', '/s/Forbes_Yondr.pdf'])
+    for (const path of ['/', '/about/', '/robots.txt', '/blog?format=rss', '/s/Forbes_Yondr.pdf', FONT])
       await expect(committed, host, path, 'as committed', signIn);
 
   // Flipped: the dev host is still private, with the same answers as today.
@@ -221,6 +251,28 @@ try {
   );
   await expect(flippedW, W, '/nope', 'flipped, 404', (r) =>
     r.status === 404 && r.body.includes('<html') ? true : 'expected the 404 page with status 404',
+  );
+
+  // The brand fonts: never to a signed-out visitor, even on a public host; signed in, served same-origin only.
+  await expect(flippedW, W, FONT, 'flipped, brand font signed out', (r) =>
+    r.status === 404 ? true : 'expected 404 (fonts are for signed-in people only)',
+  );
+  await expect(flippedW, 'v2.overyondrdev.com', FONT, 'flipped, brand font on the dev host', signIn);
+  await expect(flippedW, 'localhost', FONT, 'brand font signed in', (r) =>
+    r.status !== 200
+      ? 'expected 200'
+      : r.headers['content-type'] !== 'font/woff2'
+        ? 'expected font/woff2'
+        : r.headers['access-control-allow-origin']
+          ? 'has a CORS header'
+          : r.headers['cross-origin-resource-policy'] !== 'same-origin'
+            ? 'expected Cross-Origin-Resource-Policy: same-origin'
+            : !/^private,.*immutable/.test(r.headers['cache-control'] ?? '')
+              ? 'expected private, immutable caching'
+              : true,
+  );
+  await expect(flippedW, 'localhost', '/fonts/205tf-unknown.woff2', 'unknown font signed in', (r) =>
+    r.status === 404 ? true : 'expected 404',
   );
 
   console.log(`Worker HTTP checks: ${passed} passed, ${problems.length} failed.`);

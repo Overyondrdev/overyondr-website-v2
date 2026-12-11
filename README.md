@@ -43,7 +43,17 @@ npm run screenshots  # full-page desktop + mobile screenshots and a scroll-throu
 ## Design system
 
 - **Tokens and global styles:** `src/styles/global.css` (colour, type scale, spacing, buttons, cards, motion).
-- **Type:** Fraunces (soft axis) for display, Instrument Sans for text, self-hosted via Fontsource.
+- **Type:** the Yondr brand fonts, Exposure and Milling (205TF), per the brand hierarchy (overyondr-website-v1
+  handbook 13 "Brand type"): H1 and display Exposure [-20] (`--font-display`); H2 and H3 Milling Triplex 1.5mm
+  (`--font-h2`); eyebrows Exposure [-50] uppercase; buttons and arrow links Exposure [-50] (`--font-button`); text
+  Milling Triplex 1mm (`--font-sans` = `--font-text`). `public/yondr-type.css` and `worker/yondr-fonts.js` are
+  **unchanged copies** of V1's `scripts/shared/yondr-type.css` and `scripts/shared/fonts.js` (CI compares; never edit
+  them here). The font files are never in this repository (`scripts/check-licensed-fonts.mjs` fails the build): the
+  Worker serves `/fonts/*` from the private R2 bucket `yondr-v1-licensed-fonts` (binding `YONDR_FONTS`) **to
+  signed-in people only**, including after the cutover: a signed-out visitor of the public site gets a 404 and the
+  metric-matched fallbacks (owner's decision, 11 Dec 2026: internal use only; fonts for the public overyondr.com are
+  a separate decision). Locally, run `check:layout` with `YONDR_FONTS_DIR=<folder outside the repo with the woff2
+files>` to see them. `check:links` skips `/fonts/205tf-…` (only the Worker serves them).
 - **Colour:** lime `#dcff6b`, forest `#1c2b0e`, cream `#f3f7d6`, charcoal `#1d1f1b`. Sections opt into a theme with
   `.surface-cream | .surface-forest | .surface-charcoal | .surface-lime`.
 - **Components:** `src/components/` (PageHero, StatsBar, PressSection, ProcessSteps, BenefitTabs, Stories, ...).

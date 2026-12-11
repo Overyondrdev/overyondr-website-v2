@@ -3,8 +3,11 @@
    Tokens → base → layout → components → utilities → motion
    ========================================================================== */
 
-@import '@fontsource-variable/fraunces/soft.css';
-@import '@fontsource-variable/instrument-sans/index.css';
+/* Type: the Yondr brand fonts, Exposure and Milling (205TF), from /yondr-type.css, which Base.astro loads first (an
+   unchanged copy of overyondr-website-v1 scripts/shared/yondr-type.css: @font-face, metric-matched fallbacks and the
+   --font-display / --font-text / --font-h2 / --font-button and --weight-* tokens). The Worker serves /fonts/* to
+   signed-in people only (handbook 13 "Brand type"). The hierarchy: H1 and display Exposure [-20]; H2 and H3 Milling
+   Triplex 1.5mm; eyebrows Exposure [-50] uppercase; buttons Exposure [-50]; body Milling Triplex 1mm. */
 
 /* ---------- Tokens ---------- */
 :root {
@@ -35,9 +38,9 @@
   --error: #ffb199;
 
   /* Type */
-  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
-  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --display-axes: 'SOFT' 100;
+  /* --font-display (Exposure) comes from yondr-type.css; don't redefine it here. */
+  --font-sans: var(--font-text); /* Milling */
+  --display-axes: normal;
 
   --step--1: clamp(0.83rem, 0.8rem + 0.12vw, 0.9rem);
   --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.1rem);
@@ -144,12 +147,18 @@ h3,
 h4 {
   text-wrap: balance;
   line-height: 1.04;
-  font-weight: 500;
+  font-weight: var(--weight-h1);
 }
-:where(h1, h2, .display) {
+:where(h1, .display) {
   font-family: var(--font-display);
-  font-variation-settings: var(--display-axes);
-  letter-spacing: -0.015em;
+  font-weight: var(--weight-h1);
+  letter-spacing: var(--track-h1);
+}
+h2 {
+  font-family: var(--font-h2);
+  font-weight: var(--weight-h2);
+  letter-spacing: 0;
+  line-height: 1.08;
 }
 h3,
 h4 {
@@ -262,9 +271,10 @@ h4 {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  font-family: var(--font-display);
   font-size: var(--step--1);
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: var(--weight-eyebrow);
+  letter-spacing: var(--track-eyebrow);
   text-transform: uppercase;
 }
 .eyebrow::before {
@@ -283,7 +293,6 @@ h4 {
 .h-hero {
   font-size: var(--step-hero);
   line-height: 0.9;
-  letter-spacing: -0.03em;
 }
 .h1 {
   font-size: var(--step-5);
@@ -294,9 +303,6 @@ h4 {
 }
 .h3 {
   font-size: var(--step-3);
-  font-family: var(--font-display);
-  font-variation-settings: var(--display-axes);
-  font-weight: 500;
 }
 .lead {
   font-size: var(--step-1);
@@ -363,9 +369,8 @@ h4 {
   border-radius: 999px;
   background: var(--btn-bg);
   color: var(--btn-fg);
-  font-family: var(--font-display);
-  font-variation-settings: var(--display-axes);
-  font-weight: 650;
+  font-family: var(--font-button);
+  font-weight: var(--weight-button);
   font-size: 1rem;
   line-height: 1;
   text-decoration: none;
