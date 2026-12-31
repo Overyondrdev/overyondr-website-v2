@@ -1,7 +1,7 @@
 {
   "name": "overyondr-website-v2",
   "version": "2.0.0-alpha.0",
-  "description": "overyondr.com V2 — redesigned Yondr marketing site (Astro + a Cloudflare Worker with static assets)",
+  "description": "overyondr.com V2 \u2014 redesigned Yondr marketing site (Astro + a Cloudflare Worker with static assets)",
   "private": true,
   "type": "module",
   "license": "UNLICENSED",
@@ -44,9 +44,10 @@
     "wrangler": "^4.169.1"
   },
   "overrides": {
-    "ws": "8.23.1",
-    "linkinator": {
-      "glob": "^14.0.6"
-    }
+    "ws": "8.23.4",
+    "domutils": "4.1.2",
+    "css-what": "8.1.0",
+    "css-select": "7.0.0",
+    "glob": "^15.0.20"
   }
 }
