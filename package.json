@@ -29,19 +29,19 @@
     "quality:lighthouse": "lhci collect && lhci upload && lhci assert"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
-    "@lhci/cli": "^0.16.1",
+    "@lhci/cli": "^0.18.0",
     "linkinator": "^8.1.0",
-    "playwright": "~1.65.1",
-    "prettier": "^3.10.1",
+    "playwright": "~1.66.1",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
-    "wrangler": "^4.169.1"
+    "wrangler": "^4.177.0"
   },
   "overrides": {
     "ws": "8.23.4",
