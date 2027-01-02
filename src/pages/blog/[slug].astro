@@ -180,7 +180,8 @@ const article = {
   }
   /* A long single word (an all-caps title) shrinks to fit a phone's column instead of running off it. */
   .ph-inner h1 {
-    font-size: min(clamp(2.2rem, 1.6rem + 2.6vw, 4rem), 9.6cqi);
+    /* 9cqi: a 14-letter capitalised word ("TRANSFORMATION") fits a 375 px column with room to spare (9.6 overran it). */
+    font-size: min(clamp(2.2rem, 1.6rem + 2.6vw, 4rem), 9cqi);
     max-width: 26ch;
   }
   .ph-back {
