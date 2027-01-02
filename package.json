@@ -1,7 +1,7 @@
 {
   "name": "overyondr-website-v2",
   "version": "2.0.0-alpha.0",
-  "description": "overyondr.com V2 — redesigned Yondr marketing site (Astro + a Cloudflare Worker with static assets)",
+  "description": "overyondr.com V2 \u2014 redesigned Yondr marketing site (Astro + a Cloudflare Worker with static assets)",
   "private": true,
   "type": "module",
   "license": "UNLICENSED",
@@ -29,24 +29,25 @@
     "quality:lighthouse": "lhci collect && lhci upload && lhci assert"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
-    "@lhci/cli": "^0.16.1",
+    "@lhci/cli": "^0.18.0",
     "linkinator": "^8.1.0",
-    "playwright": "~1.65.1",
-    "prettier": "^3.10.1",
+    "playwright": "~1.66.1",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
-    "wrangler": "^4.169.1"
+    "wrangler": "^4.177.0"
   },
   "overrides": {
-    "ws": "8.23.1",
-    "linkinator": {
-      "glob": "^14.0.6"
-    }
+    "ws": "8.23.4",
+    "domutils": "4.1.2",
+    "css-what": "8.1.0",
+    "css-select": "7.0.0",
+    "glob": "^15.0.20"
   }
 }
