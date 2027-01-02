@@ -108,12 +108,13 @@ function applyHeaders(res, url) {
 function csp(nonce) {
   return [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}'`,
+    // Cloudflare Web Analytics (cookieless; owner, 2 Jan 2027): the zone adds its beacon to HTML pages.
+    `script-src 'self' 'nonce-${nonce}' https://static.cloudflareinsights.com`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https://i.ytimg.com",
     "font-src 'self'",
     "media-src 'self'",
-    "connect-src 'self'",
+    "connect-src 'self' https://cloudflareinsights.com",
     'frame-src https://www.youtube-nocookie.com https://player.vimeo.com',
     "form-action 'self'",
     "frame-ancestors 'self'",
